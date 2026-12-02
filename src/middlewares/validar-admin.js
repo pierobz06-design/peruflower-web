@@ -1,8 +1,9 @@
 const { body, query, validationResult, matchedData } = require('express-validator');
 const { limpiarTexto } = require('./validacion');
+const { TIPOS_MANUALES } = require('../models/stock-modelo');
 
 const PATRON_PRECIO = /^\d{1,5}(\.\d{1,2})?$/;
-const ESTADOS_PEDIDO = ['Pendiente', 'Pagado', 'Entregado'];
+const ESTADOS_PEDIDO = ['Pendiente', 'Pagado', 'Entregado', 'Cancelado'];
 
 const reglasIngresoAdmin = [
   body('email').trim().toLowerCase().isEmail().withMessage('Escribe un correo válido.'),
@@ -52,8 +53,37 @@ const reglasProducto = [
       .map(Number)
       .filter((numero) => Number.isInteger(numero) && numero > 0),
   ),
-  body('disponible').customSanitizer((valor) => valor === 'si'),
+  // HU12: el stock inicial solo se usa al crear; después cambia con movimientos de stock.
+  body('stockInicial')
+    .default('0')
+    .trim()
+    .isInt({ min: 0, max: 9999 })
+    .withMessage('El stock inicial debe ser un número entero entre 0 y 9999.')
+    .toInt(),
+  body('stockMinimo')
+    .trim()
+    .isInt({ min: 0, max: 999 })
+    .withMessage('El stock mínimo debe ser un número entero entre 0 y 999.')
+    .toInt(),
   body('visible').customSanitizer((valor) => valor === 'si'),
+];
+
+// HU12: movimiento de stock registrado a mano
+const reglasMovimientoStock = [
+  body('tipo').isIn(TIPOS_MANUALES).withMessage('Elige el tipo de movimiento.'),
+  body('cantidad')
+    .trim()
+    .isInt({ min: 0, max: 9999 })
+    .withMessage('Escribe una cantidad entera entre 0 y 9999.')
+    .bail()
+    .toInt()
+    .custom((valor, { req }) => req.body.tipo === 'Ajuste' || valor > 0)
+    .withMessage('La cantidad debe ser mayor que 0.'),
+  body('motivo')
+    .customSanitizer(limpiarTexto)
+    .trim()
+    .isLength({ max: 150 })
+    .withMessage('El motivo puede tener hasta 150 caracteres.'),
 ];
 
 // HU10: cambio de estado del pedido
@@ -95,6 +125,7 @@ const validarFiltrosPedidos = [...reglasFiltrosPedidos, prepararFiltrosPedidos];
 module.exports = {
   reglasIngresoAdmin,
   reglasProducto,
+  reglasMovimientoStock,
   reglasEstadoPedido,
   validarFiltrosPedidos,
   ESTADOS_PEDIDO,

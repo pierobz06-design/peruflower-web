@@ -3,12 +3,15 @@ const cuenta = require('../controllers/admin-cuenta-controlador');
 const panel = require('../controllers/admin-panel-controlador');
 const productos = require('../controllers/admin-productos-controlador');
 const pedidos = require('../controllers/admin-pedidos-controlador');
+const reclamaciones = require('../controllers/admin-reclamaciones-controlador');
+const { reglasRespuestaReclamacion } = require('../middlewares/validar-reclamacion');
 const { requiereAdmin } = require('../middlewares/autenticacion');
 const { recibirImagenProducto } = require('../middlewares/subir-imagen');
 const { limitarAcceso } = require('../middlewares/limitadores');
 const {
   reglasIngresoAdmin,
   reglasProducto,
+  reglasMovimientoStock,
   reglasEstadoPedido,
   validarFiltrosPedidos,
 } = require('../middlewares/validar-admin');
@@ -47,6 +50,15 @@ router.post(
   productos.alternarVisibilidad,
 );
 
+// HU12: control de stock
+router.get('/admin/productos/:id/stock', productos.cargarProducto, productos.mostrarStock);
+router.post(
+  '/admin/productos/:id/stock',
+  productos.cargarProducto,
+  reglasMovimientoStock,
+  productos.registrarMovimiento,
+);
+
 // HU10: pedidos
 router.get('/admin/pedidos', validarFiltrosPedidos, pedidos.listar);
 router.get('/admin/pedidos/:codigo', pedidos.cargarPedido, pedidos.mostrarDetalle);
@@ -55,6 +67,20 @@ router.post(
   pedidos.cargarPedido,
   reglasEstadoPedido,
   pedidos.actualizarEstado,
+);
+
+// HU15: Libro de Reclamaciones
+router.get('/admin/reclamaciones', reclamaciones.listar);
+router.get(
+  '/admin/reclamaciones/:codigo',
+  reclamaciones.cargarReclamacion,
+  reclamaciones.mostrarDetalle,
+);
+router.post(
+  '/admin/reclamaciones/:codigo/respuesta',
+  reclamaciones.cargarReclamacion,
+  reglasRespuestaReclamacion,
+  reclamaciones.registrarRespuesta,
 );
 
 module.exports = { subidasAdmin, adminRutas: router };

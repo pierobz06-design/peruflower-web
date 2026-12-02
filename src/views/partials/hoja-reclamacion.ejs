@@ -1,0 +1,47 @@
+<%#
+  Contenido de una Hoja de Reclamación registrada (constancia del consumidor y panel).
+  Parámetro: reclamacion (fila de la tabla reclamaciones)
+%>
+<div class="hoja-reclamacion">
+  <section>
+    <h2 class="hoja-reclamacion__titulo">1. Consumidor</h2>
+    <dl class="hoja-reclamacion__datos">
+      <div><dt>Nombre</dt><dd><%= reclamacion.consumidor_nombres %> <%= reclamacion.consumidor_apellidos %></dd></div>
+      <div><dt>Documento</dt><dd><%= reclamacion.tipo_documento %> <%= reclamacion.numero_documento %></dd></div>
+      <div><dt>Domicilio</dt><dd><%= reclamacion.domicilio %></dd></div>
+      <div><dt>Teléfono</dt><dd><%= reclamacion.telefono %></dd></div>
+      <div><dt>Correo</dt><dd><%= reclamacion.email %></dd></div>
+      <% if (reclamacion.es_menor) { %><div><dt>Padre, madre o apoderado</dt><dd><%= reclamacion.apoderado_nombre %></dd></div><% } %>
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="hoja-reclamacion__titulo">2. Bien contratado</h2>
+    <dl class="hoja-reclamacion__datos">
+      <div><dt>Tipo</dt><dd><%= reclamacion.tipo_bien %></dd></div>
+      <% if (reclamacion.pedido_codigo) { %><div><dt>Pedido</dt><dd><%= reclamacion.pedido_codigo %></dd></div><% } %>
+      <% if (reclamacion.monto_reclamado !== null) { %><div><dt>Monto reclamado</dt><dd>S/ <%= Number(reclamacion.monto_reclamado).toFixed(2) %></dd></div><% } %>
+      <div class="hoja-reclamacion__ancho"><dt>Descripción</dt><dd class="hoja-reclamacion__texto"><%= reclamacion.descripcion_bien %></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="hoja-reclamacion__titulo">3. Detalle del <%= reclamacion.tipo.toLowerCase() %></h2>
+    <dl class="hoja-reclamacion__datos">
+      <div class="hoja-reclamacion__ancho"><dt>Detalle</dt><dd class="hoja-reclamacion__texto"><%= reclamacion.detalle %></dd></div>
+      <div class="hoja-reclamacion__ancho"><dt>Pedido del consumidor</dt><dd class="hoja-reclamacion__texto"><%= reclamacion.pedido_consumidor %></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="hoja-reclamacion__titulo">4. Respuesta del proveedor</h2>
+    <dl class="hoja-reclamacion__datos">
+      <% if (reclamacion.respuesta) { %>
+      <div><dt>Fecha de respuesta</dt><dd><%= reclamacion.fecha_respuesta.slice(0, 16) %></dd></div>
+      <div class="hoja-reclamacion__ancho"><dt>Observaciones y acciones adoptadas</dt><dd class="hoja-reclamacion__texto"><%= reclamacion.respuesta %></dd></div>
+      <% } else { %>
+      <div class="hoja-reclamacion__ancho"><dt>Estado</dt><dd>Pendiente. Responderemos a más tardar el <%= reclamacion.fecha_limite %>.</dd></div>
+      <% } %>
+    </dl>
+  </section>
+</div>

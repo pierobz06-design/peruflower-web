@@ -34,7 +34,7 @@ function datosProducto(formulario) {
     precioOferta: formulario.precioOferta || null,
     categoriaId: formulario.categoriaId,
     ocasiones: formulario.ocasiones,
-    disponible: formulario.disponible,
+    stockMinimo: formulario.stockMinimo,
     visible: formulario.visible,
   };
 }
@@ -58,7 +58,7 @@ async function validarCategorias(formulario) {
   formulario.ocasiones = formulario.ocasiones.filter((id) => existentes.has(id));
 }
 
-async function registrarProducto(formulario, archivo) {
+async function registrarProducto(formulario, archivo, administradorId) {
   await validarCategorias(formulario);
   if (!archivo) {
     throw Object.assign(crearErrorVisible('Sube una foto del arreglo.'), { campo: 'imagen' });
@@ -67,7 +67,13 @@ async function registrarProducto(formulario, archivo) {
   const slug = await slugDisponible(formulario.nombre);
   const imagen = await guardarImagenProducto(archivo.buffer, slug);
   try {
-    const id = await crearProducto({ ...datosProducto(formulario), slug, imagen });
+    const id = await crearProducto({
+      ...datosProducto(formulario),
+      stockInicial: formulario.stockInicial,
+      administradorId,
+      slug,
+      imagen,
+    });
     limpiarCacheCategorias();
     return id;
   } catch (error) {

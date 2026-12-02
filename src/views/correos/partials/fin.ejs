@@ -1,0 +1,15 @@
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 28px;background:#fdf2f4;font-size:12px;color:#6b7280;line-height:1.5;">
+              <%= negocio.razonSocial %><% if (negocio.ruc) { %> · RUC <%= negocio.ruc %><% } %><br>
+              <%= negocio.direccion %><br>
+              Este es un correo automático de <a href="<%= urlSitio %>" style="color:#d62828;"><%= negocio.sitio %></a>. Si tienes dudas, escríbenos por WhatsApp.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

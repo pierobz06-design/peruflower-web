@@ -1,0 +1,9 @@
+<%# HU15: respuesta del proveedor a la Hoja de Reclamación. Parámetro: reclamacion %>
+<%- include('partials/inicio') %>
+<p style="margin:0 0 12px;font-size:20px;font-weight:700;">Respuesta a tu <%= reclamacion.tipo.toLowerCase() %> <%= reclamacion.codigo %></p>
+<p style="margin:0 0 16px;">Hola, <%= reclamacion.consumidor_nombres %>. Revisamos tu hoja y te enviamos nuestra respuesta:</p>
+<div style="margin:0 0 20px;padding:16px;border-left:4px solid #d62828;background:#fdf2f4;white-space:pre-line;"><%= reclamacion.respuesta %></div>
+<p style="margin:0 0 8px;font-weight:700;">Tu hoja de reclamación</p>
+<%- include('partials/hoja-reclamacion', { reclamacion }) %>
+<p style="margin:20px 0 0;font-size:12px;color:#6b7280;font-style:italic;">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+<%- include('partials/fin') %>

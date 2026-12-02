@@ -82,13 +82,23 @@
           <% } %>
         </section>
 
+        <section class="admin-tarjeta" aria-labelledby="titulo-stock">
+          <h2 id="titulo-stock">Stock</h2>
+          <% if (producto) { %>
+          <p class="stock-actual">Stock actual: <strong class="stock-cifra<%= producto.stock === 0 ? ' stock-cifra--agotado' : producto.stock <= producto.stock_minimo ? ' stock-cifra--bajo' : '' %>"><%= producto.stock %></strong></p>
+          <p class="campo__ayuda">El stock cambia con cada venta y con las entradas, mermas o ajustes. <a class="enlace" href="/admin/productos/<%= producto.id %>/stock">Registrar un movimiento</a></p>
+          <% } else { %>
+          <%- include('../partials/campo-texto', { id: 'stockInicial', nombre: 'stockInicial', etiqueta: 'Stock inicial', tipo: 'number', valor: v('stockInicial'), error: errores.stockInicial,
+                ayuda: 'Unidades listas para vender. Con 0 el arreglo aparece como agotado.',
+                atributos: 'required min="0" max="9999" step="1" inputmode="numeric"' }) %>
+          <% } %>
+          <%- include('../partials/campo-texto', { id: 'stockMinimo', nombre: 'stockMinimo', etiqueta: 'Stock mínimo', tipo: 'number', valor: v('stockMinimo'), error: errores.stockMinimo,
+                ayuda: 'Con este stock o menos, el panel lo marca como "Stock bajo".',
+                atributos: 'required min="0" max="999" step="1" inputmode="numeric"' }) %>
+        </section>
+
         <section class="admin-tarjeta" aria-labelledby="titulo-publicacion">
           <h2 id="titulo-publicacion">Publicación</h2>
-          <label class="interruptor">
-            <input type="checkbox" name="disponible" value="si" <%= valores.disponible === true || valores.disponible === 'si' ? 'checked' : '' %>>
-            <span class="interruptor__pista" aria-hidden="true"></span>
-            <span>Disponible para pedidos</span>
-          </label>
           <label class="interruptor">
             <input type="checkbox" name="visible" value="si" <%= valores.visible === true || valores.visible === 'si' ? 'checked' : '' %>>
             <span class="interruptor__pista" aria-hidden="true"></span>

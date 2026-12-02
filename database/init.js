@@ -1,6 +1,7 @@
 /**
  * npm run db:init
- * 1. Crea la base de datos y las tablas (database/schema.sql).
+ * 1. Crea la base de datos y las tablas (database/schema.sql) y actualiza las tablas de una
+ *    versión anterior (database/migraciones.js).
  * 2. Revisa que las fotos de los productos estén en public/img/productos/ y crea las miniaturas que falten.
  * 3. Carga los datos iniciales (ocasiones, zonas, 37 productos y administrador de prueba).
  * Se puede ejecutar varias veces sin duplicar datos.
@@ -11,6 +12,7 @@ const mysql = require('mysql2/promise');
 const sharp = require('sharp');
 const config = require('../src/config/env');
 const { cargarDatosIniciales, productos } = require('./seed');
+const { aplicarMigraciones } = require('./migraciones');
 
 const carpetaProductos = path.join(config.raizProyecto, 'public', 'img', 'productos');
 const carpetaMiniaturas = path.join(carpetaProductos, 'miniaturas');
@@ -43,6 +45,15 @@ async function crearEsquema() {
   });
   try {
     await conexion.query(sql);
+  } finally {
+    await conexion.end();
+  }
+}
+
+async function migrarEsquema() {
+  const conexion = await mysql.createConnection({ ...config.db, charset: 'utf8mb4' });
+  try {
+    return await aplicarMigraciones(conexion);
   } finally {
     await conexion.end();
   }
@@ -85,6 +96,8 @@ async function mostrarResumen() {
       'zonas_entrega',
       'pedidos',
       'detalle_pedido',
+      'movimientos_stock',
+      'reclamaciones',
       'administradores',
       'sessions',
     ];
@@ -101,6 +114,9 @@ async function mostrarResumen() {
 async function iniciar() {
   console.log(`Creando la base "${config.db.database}" y sus tablas...`);
   await crearEsquema();
+  for (const cambio of await migrarEsquema()) {
+    console.log(`  Base actualizada: ${cambio}`);
+  }
 
   console.log('Preparando imágenes de productos...');
   const imagenes = await prepararImagenes();

@@ -1,8 +1,10 @@
 /**
  * Consultas del panel de administración para pedidos (HU10):
  * lista con filtros por estado y fecha, detalle completo y cambio de estado.
+ * Al cancelar un pedido se devuelve su stock (HU12).
  */
 const { pool } = require('../config/database');
+const { devolverStockPedido } = require('./stock-modelo');
 
 const POR_PAGINA = 15;
 
@@ -62,10 +64,10 @@ async function contarPedidosPorEstado() {
     `SELECT estado, COUNT(*) AS cantidad, COALESCE(SUM(total), 0) AS monto
      FROM pedidos GROUP BY estado`,
   );
-  const conteo = { Pendiente: 0, Pagado: 0, Entregado: 0, montoCobrado: 0 };
+  const conteo = { Pendiente: 0, Pagado: 0, Entregado: 0, Cancelado: 0, montoCobrado: 0 };
   for (const fila of filas) {
     conteo[fila.estado] = Number(fila.cantidad);
-    if (fila.estado !== 'Pendiente') {
+    if (fila.estado === 'Pagado' || fila.estado === 'Entregado') {
       conteo.montoCobrado += Number(fila.monto);
     }
   }
@@ -96,12 +98,33 @@ async function obtenerPedidoAdmin(codigo) {
   return { ...filas[0], detalle };
 }
 
-async function cambiarEstadoPedido(codigo, estado) {
-  const [resultado] = await pool.execute('UPDATE pedidos SET estado = ? WHERE codigo = ?', [
-    estado,
-    codigo,
-  ]);
-  return resultado.affectedRows === 1;
+/**
+ * Cambia el estado solo si el pedido sigue en el estado que vio el administrador
+ * (si otra persona lo cambió antes, no se pisa). Si se cancela, su stock vuelve al catálogo.
+ */
+async function cambiarEstadoPedido(pedido, estado, administradorId) {
+  const conexion = await pool.getConnection();
+  try {
+    await conexion.beginTransaction();
+    const [resultado] = await conexion.execute(
+      'UPDATE pedidos SET estado = ? WHERE id = ? AND estado = ?',
+      [estado, pedido.id, pedido.estado],
+    );
+    if (resultado.affectedRows !== 1) {
+      await conexion.rollback();
+      return false;
+    }
+    if (estado === 'Cancelado') {
+      await devolverStockPedido(conexion, pedido, administradorId);
+    }
+    await conexion.commit();
+    return true;
+  } catch (error) {
+    await conexion.rollback();
+    throw error;
+  } finally {
+    conexion.release();
+  }
 }
 
 module.exports = {

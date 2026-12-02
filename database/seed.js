@@ -37,7 +37,7 @@ async function cargarProductos(conexion, idsCategoria) {
   for (const producto of productos) {
     const [resultado] = await conexion.execute(
       `INSERT IGNORE INTO productos
-         (id, sku, nombre, slug, descripcion, precio, precio_oferta, categoria_id, imagen, disponible, visible)
+         (id, sku, nombre, slug, descripcion, precio, precio_oferta, categoria_id, imagen, stock, visible)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
       [
         producto.id,
@@ -49,10 +49,18 @@ async function cargarProductos(conexion, idsCategoria) {
         producto.precioOferta,
         idsCategoria.get(producto.categoria),
         producto.imagen,
-        producto.disponible ? 1 : 0,
+        producto.stock,
       ],
     );
     insertados += resultado.affectedRows;
+    // El stock inicial queda registrado en el kardex solo cuando el producto se crea.
+    if (resultado.affectedRows === 1 && producto.stock > 0) {
+      await conexion.execute(
+        `INSERT INTO movimientos_stock (producto_id, tipo, cantidad, stock_resultante, motivo)
+         VALUES (?, 'Entrada', ?, ?, 'Stock inicial')`,
+        [producto.id, producto.stock, producto.stock],
+      );
+    }
     for (const ocasion of producto.ocasiones) {
       await conexion.execute(
         'INSERT IGNORE INTO producto_categorias (producto_id, categoria_id) VALUES (?, ?)',

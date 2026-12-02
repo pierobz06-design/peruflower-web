@@ -3,8 +3,11 @@
  * 1. Tarjeta: pasarela simulada; si se aprueba, el pedido pasa a "Pagado" (solo se guardan los últimos 4 dígitos).
  * 2. Yape o Plin: se guarda el número de operación y el pedido queda "Pendiente" hasta que el personal lo confirme.
  * 3. WhatsApp: el pedido queda "Pendiente" y se arma el mensaje para la recepcionista.
+ * En los tres casos se envía al cliente el correo de confirmación del pedido (HU14).
  */
-const { registrarPago } = require('../models/pedido-modelo');
+const { registrarPago, obtenerPedidoDeCliente } = require('../models/pedido-modelo');
+const { formatearPedido } = require('../utils/formato-pedido');
+const { enviarEnSegundoPlano } = require('./correo-servicio');
 const { procesarPagoTarjeta } = require('./pasarela-simulada');
 const { crearEnlaceWhatsapp, mensajePedido } = require('../utils/whatsapp');
 const { crearErrorVisible } = require('../utils/errores');
@@ -16,11 +19,29 @@ function exigirPendiente(pedido) {
   }
 }
 
+/** HU14: correo con el detalle del pedido, ya con el método de pago elegido. */
+async function enviarConfirmacion(codigo, clienteId) {
+  const pedido = formatearPedido(await obtenerPedidoDeCliente(codigo, clienteId));
+  const enlaceWhatsapp = crearEnlaceWhatsapp(
+    negocio.whatsappNumero,
+    pedido.metodo_pago === 'whatsapp'
+      ? mensajePedido(pedido)
+      : `Hola, les escribo por mi pedido ${pedido.codigo}.`,
+  );
+  enviarEnSegundoPlano({
+    para: pedido.cliente_email,
+    asunto: `Tu pedido ${pedido.codigo} en Perú Flowers`,
+    plantilla: 'pedido-confirmado',
+    datos: { pedido, enlaceWhatsapp },
+  });
+}
+
 async function guardarPago(pedido, datosPago) {
   const actualizado = await registrarPago(pedido.id, datosPago);
   if (!actualizado) {
     throw crearErrorVisible(`El pedido ${pedido.codigo} ya no se puede modificar.`, 409);
   }
+  await enviarConfirmacion(pedido.codigo, pedido.cliente_id);
 }
 
 async function pagarConTarjeta(pedido, { numeroTarjeta }) {

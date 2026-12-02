@@ -487,3 +487,8 @@
     text-align: center;
   }
 }
+
+.confirmacion__correo {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}

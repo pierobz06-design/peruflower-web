@@ -1,0 +1,94 @@
+<%- include('partials/cabeza') %>
+<%
+  const v = (campo) => (valores[campo] !== undefined && valores[campo] !== null ? valores[campo] : '');
+  const ayudaTipo = {
+    Entrada: 'Suma unidades: llegaron flores o se armaron más arreglos.',
+    Merma: 'Resta unidades que se malograron o se perdieron.',
+    Ajuste: 'Escribe el stock real contado; se corrige la diferencia.',
+  };
+  const estadoStock = producto.stock === 0 ? 'agotado' : producto.stock <= producto.stock_minimo ? 'bajo' : '';
+%>
+<div class="admin-distribucion">
+  <%- include('partials/barra') %>
+  <main id="contenido" class="admin-contenido">
+    <div class="admin-cabecera">
+      <div>
+        <a class="enlace" href="/admin/productos">← Volver a productos</a>
+        <h1 class="admin-titulo">Stock: <%= producto.nombre %></h1>
+        <p class="admin-subtitulo">SKU <%= producto.sku %> · <a class="enlace" href="/admin/productos/<%= producto.id %>/editar">Editar producto</a></p>
+      </div>
+    </div>
+
+    <ul class="admin-indicadores">
+      <li class="admin-indicador<%= estadoStock === 'agotado' ? ' admin-indicador--agotado' : estadoStock === 'bajo' ? ' admin-indicador--alerta' : '' %>">
+        <a href="#titulo-movimiento"><span>Stock actual</span><strong><%= producto.stock %></strong></a>
+      </li>
+      <li class="admin-indicador">
+        <a href="/admin/productos/<%= producto.id %>/editar"><span>Stock mínimo</span><strong><%= producto.stock_minimo %></strong></a>
+      </li>
+    </ul>
+    <% if (estadoStock === 'agotado') { %>
+    <p class="alerta alerta--error" role="status">Este arreglo está agotado: en la tienda aparece como "Agotado" y no se puede pedir.</p>
+    <% } else if (estadoStock === 'bajo') { %>
+    <p class="alerta alerta--aviso" role="status">Quedan pocas unidades. Registra una entrada cuando repongas.</p>
+    <% } %>
+
+    <div class="admin-detalle">
+      <section class="admin-tarjeta admin-detalle__principal" aria-labelledby="titulo-kardex">
+        <h2 id="titulo-kardex">Historial de movimientos</h2>
+        <% if (movimientos.length === 0) { %>
+        <p class="admin-vacio">Todavía no hay movimientos de este producto.</p>
+        <% } else { %>
+        <div class="tabla-desplazable">
+          <table class="tabla">
+            <thead>
+              <tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Cantidad</th><th scope="col">Stock</th><th scope="col">Detalle</th></tr>
+            </thead>
+            <tbody>
+              <% for (const m of movimientos) { %>
+              <tr>
+                <td><%= m.created_at.slice(0, 16) %></td>
+                <td><span class="insignia insignia--movimiento-<%= m.tipo === 'Devolución' ? 'devolucion' : m.tipo.toLowerCase() %>"><%= m.tipo %></span></td>
+                <td class="<%= m.cantidad > 0 ? 'cantidad-suma' : 'cantidad-resta' %>"><%= m.cantidad > 0 ? '+' : '' %><%= m.cantidad %></td>
+                <td><strong><%= m.stock_resultante %></strong></td>
+                <td>
+                  <% if (m.pedido_codigo) { %><a class="enlace" href="/admin/pedidos/<%= m.pedido_codigo %>"><%= m.motivo %></a><% } else { %><%= m.motivo || '—' %><% } %>
+                  <% if (m.administrador) { %><span class="tabla__secundario"><%= m.administrador %></span><% } %>
+                </td>
+              </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+        <% } %>
+      </section>
+
+      <aside class="admin-detalle__lateral">
+        <section class="admin-tarjeta" aria-labelledby="titulo-movimiento">
+          <h2 id="titulo-movimiento">Registrar movimiento</h2>
+          <form class="formulario" action="/admin/productos/<%= producto.id %>/stock" method="post" novalidate data-validar>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <fieldset class="opciones-estado">
+              <legend class="campo__etiqueta">Tipo</legend>
+              <% for (const tipo of tipos) { %>
+              <label class="opcion-estado">
+                <input type="radio" name="tipo" value="<%= tipo %>" <%= v('tipo') === tipo ? 'checked' : '' %>>
+                <span><strong><%= tipo %></strong><span class="tabla__secundario"><%= ayudaTipo[tipo] %></span></span>
+              </label>
+              <% } %>
+            </fieldset>
+            <% if (errores.tipo) { %><p class="campo__error"><%= errores.tipo %></p><% } %>
+            <%- include('../partials/campo-texto', { id: 'cantidad', nombre: 'cantidad', etiqueta: 'Cantidad', tipo: 'number', valor: v('cantidad'), error: errores.cantidad,
+                  ayuda: 'En un ajuste, escribe el stock final contado.',
+                  atributos: 'required min="0" max="9999" step="1" inputmode="numeric"' }) %>
+            <%- include('../partials/campo-texto', { id: 'motivo', nombre: 'motivo', etiqueta: 'Motivo', valor: v('motivo'), error: errores.motivo, opcional: true,
+                  ayuda: 'Por ejemplo: compra en el mercado de flores, flores marchitas, conteo semanal.',
+                  atributos: 'maxlength="150"' }) %>
+            <button class="boton boton--primario boton--bloque" type="submit">Registrar</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<%- include('partials/cierre') %>

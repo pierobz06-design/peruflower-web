@@ -1,5 +1,6 @@
 const { obtenerProductoPorSlug, listarPorOcasion } = require('../models/producto-modelo');
 const { separarLineas } = require('../utils/formato');
+const { CANTIDAD_MAXIMA_POR_PRODUCTO, STOCK_POCAS_UNIDADES } = require('../config/pedido');
 const { crearEnlaceWhatsapp, mensajeAsesoriaProducto } = require('../utils/whatsapp');
 
 async function mostrarProducto(req, res, next) {
@@ -26,6 +27,8 @@ async function mostrarProducto(req, res, next) {
     producto,
     caracteristicas: separarLineas(producto.descripcion),
     relacionados,
+    cantidadMaxima: CANTIDAD_MAXIMA_POR_PRODUCTO,
+    stockPocasUnidades: STOCK_POCAS_UNIDADES,
     // HU04: el botón de WhatsApp incluye el producto que se está viendo.
     enlaceWhatsapp: crearEnlaceWhatsapp(
       res.locals.negocio.whatsappNumero,

@@ -29,6 +29,15 @@
       <li class="admin-indicador">
         <a href="/admin/productos?ver=ocultos"><span>Productos ocultos</span><strong><%= productos.ocultos %></strong></a>
       </li>
+      <li class="admin-indicador<%= productos.stockBajo > 0 ? ' admin-indicador--alerta' : '' %>">
+        <a href="/admin/productos?ver=stock-bajo"><span>Con stock bajo</span><strong><%= productos.stockBajo %></strong></a>
+      </li>
+      <li class="admin-indicador<%= productos.agotados > 0 ? ' admin-indicador--agotado' : '' %>">
+        <a href="/admin/productos?ver=agotados"><span>Agotados</span><strong><%= productos.agotados %></strong></a>
+      </li>
+      <li class="admin-indicador<%= reclamaciones.vencidas > 0 ? ' admin-indicador--agotado' : reclamaciones.pendientes > 0 ? ' admin-indicador--alerta' : '' %>">
+        <a href="/admin/reclamaciones?estado=Pendiente"><span>Reclamos por responder<%= reclamaciones.vencidas > 0 ? ` (${reclamaciones.vencidas} fuera de plazo)` : '' %></span><strong><%= reclamaciones.pendientes %></strong></a>
+      </li>
     </ul>
 
     <section class="admin-tarjeta" aria-labelledby="titulo-ultimos">

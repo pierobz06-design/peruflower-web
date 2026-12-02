@@ -1,6 +1,7 @@
 /**
  * Registro del pedido (HU08, HU09): valida el carrito contra la base de datos,
  * calcula el envío según el distrito y guarda el pedido en estado "Pendiente".
+ * Al guardarlo se descuenta el stock de cada producto (HU12).
  */
 const { obtenerZonaActiva } = require('../models/zona-modelo');
 const { crearPedido } = require('../models/pedido-modelo');
@@ -14,7 +15,7 @@ async function registrarPedido(sesion, clienteId, entrega) {
   }
   if (carrito.hayNoDisponibles) {
     throw crearErrorVisible(
-      'Algún arreglo de tu carrito ya no está disponible. Quítalo para continuar con tu pedido.',
+      'Algún arreglo de tu carrito se agotó o no alcanza para la cantidad elegida. Revisa tu carrito para continuar.',
     );
   }
 

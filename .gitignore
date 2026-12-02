@@ -10,6 +10,9 @@ node_modules/
 referencias/
 Carpeta refeencias/
 
+# Correos guardados en desarrollo (contienen datos de clientes)
+/correos/
+
 # Registros y archivos temporales
 logs/
 *.log

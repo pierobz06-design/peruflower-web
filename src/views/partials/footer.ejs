@@ -28,12 +28,14 @@
       <h2 class="pie__titulo">Ayuda</h2>
       <ul class="pie__lista">
         <% if (clienteActual) { %>
+        <li><a href="/mis-pedidos">Mis pedidos</a></li>
         <li><a href="/carrito">Continuar mi pedido</a></li>
         <% } else { %>
         <li><a href="/ingresar">Iniciar sesión</a></li>
         <li><a href="/registro">Crear cuenta</a></li>
         <% } %>
         <li><a href="/politica-de-privacidad">Política de privacidad</a></li>
+        <li><a class="pie__libro" href="/libro-de-reclamaciones"><%- include('icono', { nombre: 'libro' }) %> Libro de Reclamaciones</a></li>
       </ul>
     </div>
 

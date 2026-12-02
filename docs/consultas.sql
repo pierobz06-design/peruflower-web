@@ -85,3 +85,48 @@ USE peruflower;
 SELECT codigo, estado,
        DATE_FORMAT(updated_at, '%d/%m/%Y %H:%i:%s') AS actualizado
 FROM pedidos;
+
+-- Productos con stock bajo o agotados
+USE peruflower;
+SELECT sku, nombre, stock, stock_minimo
+FROM productos
+WHERE stock <= stock_minimo
+ORDER BY stock, nombre;
+
+-- Kardex (movimientos de stock) de un producto
+USE peruflower;
+SELECT m.created_at, m.tipo, m.cantidad, m.stock_resultante,
+       m.motivo, pe.codigo AS pedido, a.nombre AS registrado_por
+FROM movimientos_stock m
+JOIN productos p ON p.id = m.producto_id
+LEFT JOIN pedidos pe ON pe.id = m.pedido_id
+LEFT JOIN administradores a ON a.id = m.administrador_id
+WHERE p.sku = 'PF-001'
+ORDER BY m.id;
+
+-- Unidades vendidas por producto (sin pedidos cancelados)
+USE peruflower;
+SELECT p.nombre, -SUM(m.cantidad) AS vendidas
+FROM movimientos_stock m
+JOIN productos p ON p.id = m.producto_id
+WHERE m.tipo IN ('Venta', 'Devolución')
+GROUP BY p.id
+HAVING vendidas > 0
+ORDER BY vendidas DESC;
+
+-- Historial de compras de un cliente
+USE peruflower;
+SELECT p.codigo, p.created_at, p.fecha_entrega, p.total, p.metodo_pago, p.estado
+FROM pedidos p
+JOIN clientes c ON c.id = p.cliente_id
+WHERE c.email = 'cliente@correo.com'
+ORDER BY p.created_at DESC;
+
+-- Libro de Reclamaciones: hojas por responder y su plazo
+USE peruflower;
+SELECT codigo, tipo, CONCAT(consumidor_nombres, ' ', consumidor_apellidos) AS consumidor,
+       email, pedido_codigo, created_at, fecha_limite,
+       fecha_limite < CURDATE() AS fuera_de_plazo
+FROM reclamaciones
+WHERE estado = 'Pendiente'
+ORDER BY fecha_limite;

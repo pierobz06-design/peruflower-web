@@ -15,7 +15,7 @@
         </div>
         <ul class="lista-carrito" data-carrito-lista>
           <% for (const item of carrito.items) { %>
-          <%- include('../partials/item-carrito', { item, cantidadMaxima: carrito.cantidadMaxima }) %>
+          <%- include('../partials/item-carrito', { item }) %>
           <% } %>
         </ul>
       </section>
@@ -24,7 +24,7 @@
         <h2 class="resumen-compra__titulo">Resumen</h2>
         <p class="resumen-compra__fila"><span>Productos (<span data-carrito-cantidad><%= carrito.cantidadTotal %></span>)</span> <strong data-carrito-subtotal><%= carrito.subtotalTexto %></strong></p>
         <p class="resumen-compra__fila resumen-compra__fila--suave"><span>Envío</span> <span>Se calcula según el distrito</span></p>
-        <p class="alerta alerta--aviso" data-carrito-alerta-agotado <%- carrito.hayNoDisponibles ? '' : 'hidden' %>>Quita los arreglos que ya no están disponibles para continuar.</p>
+        <p class="alerta alerta--aviso" data-carrito-alerta-agotado <%- carrito.hayNoDisponibles ? '' : 'hidden' %>>Revisa los arreglos marcados: se agotaron o no alcanzan para la cantidad elegida.</p>
         <a class="boton boton--primario boton--bloque" href="/pedido/entrega" data-ir-a-pagar>Continuar con la entrega</a>
         <a class="boton boton--texto boton--bloque" href="/catalogo">Seguir comprando</a>
       </aside>

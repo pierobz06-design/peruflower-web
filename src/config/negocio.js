@@ -4,6 +4,8 @@ const config = require('./env');
 const negocio = {
   nombre: 'Perú Flowers',
   sitio: 'Peruflower.com',
+  razonSocial: config.negocio.razonSocial,
+  ruc: config.negocio.ruc,
   direccion: 'Calle José Olaya 153, Salamanca de Monterrico, Ate, Lima',
   coberturaEntrega: 'Delivery los 7 días de la semana a todo Lima y Callao',
   whatsappNumero: config.negocio.whatsappNumero,

@@ -1,0 +1,30 @@
+<%# Datos de la hoja de reclamación en el correo. Parámetro: reclamacion %>
+<%
+  const etiqueta = 'padding:6px 0;color:#6b7280;font-size:13px;vertical-align:top;width:38%;';
+  const valor = 'padding:6px 0;font-size:14px;white-space:pre-line;';
+  const filas = [
+    ['Hoja', `${reclamacion.codigo} (${reclamacion.tipo})`],
+    ['Fecha', reclamacion.created_at.slice(0, 16)],
+    ['Proveedor', `${negocio.razonSocial}${negocio.ruc ? ` · RUC ${negocio.ruc}` : ''}`],
+    ['Consumidor', `${reclamacion.consumidor_nombres} ${reclamacion.consumidor_apellidos}`],
+    ['Documento', `${reclamacion.tipo_documento} ${reclamacion.numero_documento}`],
+    ['Domicilio', reclamacion.domicilio],
+    ['Teléfono', reclamacion.telefono],
+    ['Correo', reclamacion.email],
+    reclamacion.es_menor ? ['Padre, madre o apoderado', reclamacion.apoderado_nombre] : null,
+    ['Bien contratado', reclamacion.tipo_bien],
+    reclamacion.pedido_codigo ? ['Pedido', reclamacion.pedido_codigo] : null,
+    reclamacion.monto_reclamado !== null ? ['Monto reclamado', `S/ ${Number(reclamacion.monto_reclamado).toFixed(2)}`] : null,
+    ['Descripción', reclamacion.descripcion_bien],
+    ['Detalle', reclamacion.detalle],
+    ['Pedido del consumidor', reclamacion.pedido_consumidor],
+  ].filter(Boolean);
+%>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #f0e4e6;">
+  <% for (const [nombre, texto] of filas) { %>
+  <tr>
+    <td style="<%= etiqueta %>"><%= nombre %></td>
+    <td style="<%= valor %>"><%= texto %></td>
+  </tr>
+  <% } %>
+</table>

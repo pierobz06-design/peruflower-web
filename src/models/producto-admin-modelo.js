@@ -4,14 +4,21 @@
  */
 const { pool } = require('../config/database');
 const { formatearPrecio } = require('../utils/formato');
+const { registrarStockInicial } = require('./stock-modelo');
 
-async function listarProductosAdmin({ visibilidad, buscar } = {}) {
+// Filtros de la lista: por visibilidad y por stock (HU12).
+const FILTROS_LISTA = {
+  visibles: 'p.visible = 1',
+  ocultos: 'p.visible = 0',
+  'stock-bajo': 'p.stock > 0 AND p.stock <= p.stock_minimo',
+  agotados: 'p.stock = 0',
+};
+
+async function listarProductosAdmin({ filtro, buscar } = {}) {
   const condiciones = [];
   const parametros = [];
-  if (visibilidad === 'visibles') {
-    condiciones.push('p.visible = 1');
-  } else if (visibilidad === 'ocultos') {
-    condiciones.push('p.visible = 0');
+  if (FILTROS_LISTA[filtro]) {
+    condiciones.push(FILTROS_LISTA[filtro]);
   }
   if (buscar) {
     condiciones.push('(p.nombre LIKE ? OR p.sku LIKE ?)');
@@ -20,7 +27,7 @@ async function listarProductosAdmin({ visibilidad, buscar } = {}) {
   const donde = condiciones.length > 0 ? `WHERE ${condiciones.join(' AND ')}` : '';
   const [filas] = await pool.execute(
     `SELECT p.id, p.sku, p.nombre, p.slug, p.precio, p.precio_oferta, p.imagen, p.disponible,
-            p.visible, p.updated_at, c.nombre AS categoria,
+            p.stock, p.stock_minimo, p.visible, p.updated_at, c.nombre AS categoria,
             GROUP_CONCAT(o.nombre ORDER BY o.orden SEPARATOR ', ') AS ocasiones
      FROM productos p
      JOIN categorias c ON c.id = p.categoria_id
@@ -36,24 +43,28 @@ async function listarProductosAdmin({ visibilidad, buscar } = {}) {
     miniatura: fila.imagen.replace('/img/productos/', '/img/productos/miniaturas/'),
     precioTexto: formatearPrecio(fila.precio),
     precioOfertaTexto: fila.precio_oferta ? formatearPrecio(fila.precio_oferta) : '',
+    stockBajo: fila.stock > 0 && fila.stock <= fila.stock_minimo,
   }));
 }
 
 async function contarProductos() {
   const [[fila]] = await pool.query(
-    'SELECT SUM(visible = 1) AS visibles, SUM(visible = 0) AS ocultos, SUM(disponible = 0) AS agotados FROM productos',
+    `SELECT SUM(visible = 1) AS visibles, SUM(visible = 0) AS ocultos, SUM(stock = 0) AS agotados,
+            SUM(stock > 0 AND stock <= stock_minimo) AS stock_bajo
+     FROM productos`,
   );
   return {
     visibles: Number(fila.visibles) || 0,
     ocultos: Number(fila.ocultos) || 0,
     agotados: Number(fila.agotados) || 0,
+    stockBajo: Number(fila.stock_bajo) || 0,
   };
 }
 
 async function obtenerProductoAdmin(id) {
   const [filas] = await pool.execute(
     `SELECT id, sku, nombre, slug, descripcion, precio, precio_oferta, categoria_id, imagen,
-            disponible, visible
+            stock, stock_minimo, disponible, visible
      FROM productos WHERE id = ?`,
     [id],
   );
@@ -116,7 +127,7 @@ function valoresProducto(datos) {
     datos.precioOferta,
     datos.categoriaId,
     datos.imagen,
-    datos.disponible ? 1 : 0,
+    datos.stockMinimo,
     datos.visible ? 1 : 0,
   ];
 }
@@ -125,11 +136,18 @@ async function crearProducto(datos) {
   return enTransaccion(async (conexion) => {
     const [resultado] = await conexion.execute(
       `INSERT INTO productos
-         (sku, nombre, descripcion, precio, precio_oferta, categoria_id, imagen, disponible, visible, slug)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [...valoresProducto(datos), datos.slug],
+         (sku, nombre, descripcion, precio, precio_oferta, categoria_id, imagen, stock_minimo, visible,
+          slug, stock)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [...valoresProducto(datos), datos.slug, datos.stockInicial],
     );
     await guardarOcasiones(conexion, resultado.insertId, datos.categoriaId, datos.ocasiones);
+    await registrarStockInicial(
+      conexion,
+      resultado.insertId,
+      datos.stockInicial,
+      datos.administradorId,
+    );
     return resultado.insertId;
   });
 }
@@ -139,7 +157,7 @@ async function actualizarProducto(id, datos) {
     await conexion.execute(
       `UPDATE productos
        SET sku = ?, nombre = ?, descripcion = ?, precio = ?, precio_oferta = ?, categoria_id = ?,
-           imagen = ?, disponible = ?, visible = ?
+           imagen = ?, stock_minimo = ?, visible = ?
        WHERE id = ?`,
       [...valoresProducto(datos), id],
     );

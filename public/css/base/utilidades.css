@@ -172,3 +172,9 @@
   background: #e0e7ff;
   color: #1e3a8a;
 }
+
+.estado--cancelado {
+  background: #e5e7eb;
+  color: #374151;
+  text-decoration: line-through;
+}

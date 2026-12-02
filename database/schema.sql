@@ -40,7 +40,9 @@ CREATE TABLE IF NOT EXISTS productos (
   precio_oferta  DECIMAL(10,2) NULL,
   categoria_id   SMALLINT UNSIGNED NOT NULL COMMENT 'Categoría principal',
   imagen         VARCHAR(255) NOT NULL COMMENT 'Ruta pública, ej. /img/productos/ramo-20-rosas.webp',
-  disponible     TINYINT(1) NOT NULL DEFAULT 1 COMMENT '1 = hay stock',
+  stock          SMALLINT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'Unidades listas para vender',
+  stock_minimo   SMALLINT UNSIGNED NOT NULL DEFAULT 3 COMMENT 'Con este stock o menos el panel avisa',
+  disponible     TINYINT(1) AS (stock > 0) STORED COMMENT '1 = hay stock (se calcula solo)',
   visible        TINYINT(1) NOT NULL DEFAULT 1 COMMENT '0 = oculto desde el panel',
   created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -128,7 +130,7 @@ CREATE TABLE IF NOT EXISTS pedidos (
   metodo_pago         ENUM('tarjeta', 'yape', 'plin', 'whatsapp') NULL COMMENT 'Se completa al elegir el pago',
   codigo_operacion    VARCHAR(20)  NULL COMMENT 'Número de operación Yape/Plin',
   tarjeta_ultimos4    CHAR(4)      NULL COMMENT 'Solo los últimos 4 dígitos; nunca la tarjeta completa',
-  estado              ENUM('Pendiente', 'Pagado', 'Entregado') NOT NULL DEFAULT 'Pendiente',
+  estado              ENUM('Pendiente', 'Pagado', 'Entregado', 'Cancelado') NOT NULL DEFAULT 'Pendiente',
   created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -181,6 +183,76 @@ CREATE TABLE IF NOT EXISTS administradores (
   updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_administradores_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ---------------------------------------------------------------------
+-- Movimientos de stock (kardex): cada entrada, venta, merma, ajuste o devolución
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS movimientos_stock (
+  id                INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  producto_id       INT UNSIGNED NOT NULL,
+  tipo              ENUM('Entrada', 'Venta', 'Merma', 'Ajuste', 'Devolución') NOT NULL,
+  cantidad          SMALLINT NOT NULL COMMENT 'Positiva si suma stock, negativa si resta',
+  stock_resultante  SMALLINT UNSIGNED NOT NULL COMMENT 'Stock del producto después del movimiento',
+  motivo            VARCHAR(150) NULL,
+  pedido_id         INT UNSIGNED NULL COMMENT 'Pedido que originó la venta o la devolución',
+  administrador_id  SMALLINT UNSIGNED NULL COMMENT 'Quién lo registró desde el panel',
+  created_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_movimientos_stock_producto (producto_id, created_at),
+  KEY idx_movimientos_stock_pedido (pedido_id),
+  KEY idx_movimientos_stock_administrador (administrador_id),
+  CONSTRAINT fk_movimientos_stock_producto FOREIGN KEY (producto_id)
+    REFERENCES productos (id) ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_movimientos_stock_pedido FOREIGN KEY (pedido_id)
+    REFERENCES pedidos (id) ON UPDATE CASCADE ON DELETE SET NULL,
+  CONSTRAINT fk_movimientos_stock_administrador FOREIGN KEY (administrador_id)
+    REFERENCES administradores (id) ON UPDATE CASCADE ON DELETE SET NULL,
+  CONSTRAINT chk_movimientos_stock_cantidad CHECK (cantidad <> 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ---------------------------------------------------------------------
+-- Libro de Reclamaciones virtual (Ley N.° 29571 y su reglamento)
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS reclamaciones (
+  id                    INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  codigo                VARCHAR(16)  NULL COMMENT 'Número correlativo visible, ej. RC-2026-000001',
+  tipo                  ENUM('Reclamo', 'Queja') NOT NULL,
+  cliente_id            INT UNSIGNED NULL COMMENT 'Si la persona tenía sesión iniciada',
+  consumidor_nombres    VARCHAR(80)  NOT NULL,
+  consumidor_apellidos  VARCHAR(80)  NOT NULL,
+  tipo_documento        ENUM('DNI', 'CE', 'Pasaporte') NOT NULL,
+  numero_documento      VARCHAR(12)  NOT NULL,
+  domicilio             VARCHAR(200) NOT NULL,
+  telefono              VARCHAR(15)  NOT NULL,
+  email                 VARCHAR(160) NOT NULL,
+  es_menor              TINYINT(1)   NOT NULL DEFAULT 0,
+  apoderado_nombre      VARCHAR(160) NULL COMMENT 'Padre, madre o apoderado si el consumidor es menor de edad',
+  tipo_bien             ENUM('Producto', 'Servicio') NOT NULL,
+  pedido_codigo         VARCHAR(12)  NULL COMMENT 'Pedido relacionado (opcional), ej. PF-000001',
+  monto_reclamado       DECIMAL(10,2) NULL,
+  descripcion_bien      VARCHAR(500) NOT NULL,
+  detalle               TEXT         NOT NULL,
+  pedido_consumidor     TEXT         NOT NULL COMMENT 'Lo que el consumidor solicita',
+  fecha_limite          DATE         NOT NULL COMMENT 'Plazo de respuesta: 15 días hábiles',
+  estado                ENUM('Pendiente', 'Respondido') NOT NULL DEFAULT 'Pendiente',
+  respuesta             TEXT         NULL COMMENT 'Observaciones y acciones adoptadas por el proveedor',
+  fecha_respuesta       DATETIME     NULL,
+  administrador_id      SMALLINT UNSIGNED NULL COMMENT 'Quién respondió',
+  created_at            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_reclamaciones_codigo (codigo),
+  KEY idx_reclamaciones_estado_fecha (estado, created_at),
+  KEY idx_reclamaciones_cliente (cliente_id),
+  KEY idx_reclamaciones_administrador (administrador_id),
+  CONSTRAINT fk_reclamaciones_cliente FOREIGN KEY (cliente_id)
+    REFERENCES clientes (id) ON UPDATE CASCADE ON DELETE SET NULL,
+  CONSTRAINT fk_reclamaciones_administrador FOREIGN KEY (administrador_id)
+    REFERENCES administradores (id) ON UPDATE CASCADE ON DELETE SET NULL,
+  CONSTRAINT chk_reclamaciones_menor CHECK (es_menor = 0 OR apoderado_nombre IS NOT NULL),
+  CONSTRAINT chk_reclamaciones_monto CHECK (monto_reclamado IS NULL OR monto_reclamado >= 0),
+  CONSTRAINT chk_reclamaciones_respuesta CHECK (estado = 'Pendiente' OR (respuesta IS NOT NULL AND fecha_respuesta IS NOT NULL))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ---------------------------------------------------------------------

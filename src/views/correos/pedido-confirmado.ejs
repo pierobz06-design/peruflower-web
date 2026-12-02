@@ -1,0 +1,69 @@
+<%# HU14: correo de confirmación del pedido. Parámetro: pedido (formateado por formatearPedido) %>
+<%
+  const pagado = pedido.estado === 'Pagado';
+  const mensajes = {
+    tarjeta: `Tu pago con la tarjeta terminada en ${pedido.tarjeta_ultimos4} fue aprobado. Ya estamos preparando tus flores.`,
+    yape: `Recibimos tu número de operación de Yape (${pedido.codigo_operacion}). Te avisaremos apenas confirmemos el pago.`,
+    plin: `Recibimos tu número de operación de Plin (${pedido.codigo_operacion}). Te avisaremos apenas confirmemos el pago.`,
+    whatsapp: 'Coordinaremos el pago contigo por WhatsApp. Si aún no nos enviaste el mensaje, puedes hacerlo desde el enlace de abajo.',
+  };
+  const celda = 'padding:8px 0;border-bottom:1px solid #f0e4e6;';
+%>
+<%- include('partials/inicio') %>
+<p style="margin:0 0 12px;font-size:20px;font-weight:700;"><%= pagado ? '¡Gracias por tu compra' : '¡Recibimos tu pedido' %>, <%= pedido.cliente_nombres %>!</p>
+<p style="margin:0 0 16px;"><%= mensajes[pedido.metodo_pago] || 'Registramos tu pedido.' %></p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;background:#fdf2f4;border-radius:10px;">
+  <tr>
+    <td style="padding:14px 16px;">
+      <span style="font-size:13px;color:#6b7280;">Número de pedido</span><br>
+      <strong style="font-size:20px;color:#d62828;"><%= pedido.codigo %></strong>
+    </td>
+    <td style="padding:14px 16px;text-align:right;">
+      <span style="font-size:13px;color:#6b7280;">Estado</span><br>
+      <strong><%= pagado ? 'Pagado' : 'Pendiente de pago' %></strong><br>
+      <span style="font-size:13px;"><%= pedido.metodoPagoTexto %></span>
+    </td>
+  </tr>
+</table>
+
+<p style="margin:0 0 6px;font-weight:700;">Tu pedido</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;">
+  <% for (const linea of pedido.detalle) { %>
+  <tr>
+    <td style="<%= celda %>"><%= linea.nombre_producto %> × <%= linea.cantidad %></td>
+    <td style="<%= celda %>text-align:right;white-space:nowrap;"><%= linea.subtotalTexto %></td>
+  </tr>
+  <% } %>
+  <tr>
+    <td style="<%= celda %>color:#6b7280;">Subtotal</td>
+    <td style="<%= celda %>text-align:right;"><%= pedido.subtotalTexto %></td>
+  </tr>
+  <tr>
+    <td style="<%= celda %>color:#6b7280;">Envío a <%= pedido.distrito %></td>
+    <td style="<%= celda %>text-align:right;"><%= pedido.costoEnvioTexto %></td>
+  </tr>
+  <tr>
+    <td style="padding:10px 0;font-weight:700;font-size:16px;">Total</td>
+    <td style="padding:10px 0;font-weight:700;font-size:16px;text-align:right;"><%= pedido.totalTexto %></td>
+  </tr>
+</table>
+
+<p style="margin:20px 0 6px;font-weight:700;">Entrega</p>
+<p style="margin:0;font-size:14px;">
+  <strong>Recibe:</strong> <%= pedido.receptor_nombre %> · <%= pedido.receptor_telefono %><br>
+  <strong>Dirección:</strong> <%= pedido.direccion %>, <%= pedido.distrito %> (<%= pedido.provincia %>)<br>
+  <% if (pedido.referencia) { %><strong>Referencia:</strong> <%= pedido.referencia %><br><% } %>
+  <strong>Fecha:</strong> <%= pedido.fechaEntregaTexto %> · <%= pedido.horario_entrega %>
+  <% if (pedido.dedicatoria) { %><br><strong>Dedicatoria:</strong> <em style="white-space:pre-line;"><%= pedido.dedicatoria %></em><% } %>
+</p>
+
+<p style="margin:24px 0 0;text-align:center;">
+  <a href="<%= urlSitio %>/pedido/<%= pedido.codigo %>/confirmacion" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#d62828;color:#ffffff;font-weight:700;text-decoration:none;">Ver mi pedido</a>
+</p>
+<% if (enlaceWhatsapp) { %>
+<p style="margin:12px 0 0;text-align:center;">
+  <a href="<%= enlaceWhatsapp %>" style="color:#128c4a;font-weight:700;">Escribirnos por WhatsApp</a>
+</p>
+<% } %>
+<%- include('partials/fin') %>

@@ -1,18 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2130" height="806" viewBox="0 0 2130 806" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="2130" height="1050" viewBox="0 0 2130 1050" font-family="Segoe UI, Arial, sans-serif">
   <rect width="100%" height="100%" fill="#fff8f9"/>
   <text x="40" y="44" font-size="24" font-weight="700" fill="#111821">Diagrama entidad-relación · Base de datos "peruflower" (MySQL 8.4)</text>
   <text x="40" y="68" font-size="13" fill="#6b7280">PK = llave primaria · FK = llave foránea · * = obligatorio (NOT NULL) · N──1 = muchos a uno · sessions es la tabla técnica de sesiones</text>
   
-  <path d="M800 594 H834 V140 H900" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
-  <path d="M812 594 L800 587 M812 594 L800 601" stroke="#9a2c2c" stroke-width="1.8"/>
-  <text x="816" y="588" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">N</text>
+  <path d="M800 644 H834 V140 H900" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M812 644 L800 637 M812 644 L800 651" stroke="#9a2c2c" stroke-width="1.8"/>
+  <text x="816" y="638" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">N</text>
   <path d="M892 133 V147" stroke="#9a2c2c" stroke-width="2"/>
   <text x="886" y="134" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">1</text>
-  <path d="M470 618 H440 V140 H470" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
-  <path d="M458 618 L470 611 M458 618 L470 625" stroke="#9a2c2c" stroke-width="1.8"/>
-  <text x="454" y="612" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
+  <path d="M470 668 H440 V140 H470" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M458 668 L470 661 M458 668 L470 675" stroke="#9a2c2c" stroke-width="1.8"/>
+  <text x="454" y="662" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
   <path d="M462 133 V147" stroke="#9a2c2c" stroke-width="2"/>
   <text x="456" y="134" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">1</text>
+  <path d="M1230 908 H1296 V790 H1330" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M1242 908 L1230 901 M1242 908 L1230 915" stroke="#9a2c2c" stroke-width="1.8"/>
+  <text x="1246" y="902" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">N</text>
+  <path d="M1322 783 V797" stroke="#9a2c2c" stroke-width="2"/>
+  <text x="1316" y="784" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">1</text>
+  <path d="M900 884 H870 V140 H900" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M888 884 L900 877 M888 884 L900 891" stroke="#9a2c2c" stroke-width="1.8"/>
+  <text x="884" y="878" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
+  <path d="M892 133 V147" stroke="#9a2c2c" stroke-width="2"/>
+  <text x="886" y="134" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">1</text>
+  <path d="M900 764 H850 V140 H800" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M888 764 L900 757 M888 764 L900 771" stroke="#9a2c2c" stroke-width="1.8"/>
+  <text x="884" y="758" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
+  <path d="M808 133 V147" stroke="#9a2c2c" stroke-width="2"/>
+  <text x="814" y="134" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">1</text>
   <path d="M1230 188 H1296 V140 H1330" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
   <path d="M1242 188 L1230 181 M1242 188 L1230 195" stroke="#9a2c2c" stroke-width="1.8"/>
   <text x="1246" y="182" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">N</text>
@@ -23,7 +38,7 @@
   <text x="1246" y="254" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">N</text>
   <path d="M1322 513 V527" stroke="#9a2c2c" stroke-width="2"/>
   <text x="1316" y="514" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">1</text>
-  <path d="M40 544 H24 V140 H40" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M40 544 H10 V140 H40" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
   <path d="M28 544 L40 537 M28 544 L40 551" stroke="#9a2c2c" stroke-width="1.8"/>
   <text x="24" y="538" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
   <path d="M32 133 V147" stroke="#9a2c2c" stroke-width="2"/>
@@ -38,6 +53,16 @@
   <text x="454" y="302" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
   <path d="M378 133 V147" stroke="#9a2c2c" stroke-width="2"/>
   <text x="384" y="134" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">1</text>
+  <path d="M1760 872 H1710 V790 H1660" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M1748 872 L1760 865 M1748 872 L1760 879" stroke="#9a2c2c" stroke-width="1.8"/>
+  <text x="1744" y="866" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
+  <path d="M1668 783 V797" stroke="#9a2c2c" stroke-width="2"/>
+  <text x="1674" y="784" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">1</text>
+  <path d="M1760 392 H1726 V140 H1660" fill="none" stroke="#9a2c2c" stroke-width="1.8"/>
+  <path d="M1748 392 L1760 385 M1748 392 L1760 399" stroke="#9a2c2c" stroke-width="1.8"/>
+  <text x="1744" y="386" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="end">N</text>
+  <path d="M1668 133 V147" stroke="#9a2c2c" stroke-width="2"/>
+  <text x="1674" y="134" font-size="12" font-weight="700" fill="#9a2c2c" text-anchor="start">1</text>
   
   <g>
     <rect x="40" y="90" width="330" height="238" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
@@ -82,7 +107,7 @@
     <text x="358" y="549" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
   </g>
   <g>
-    <rect x="470" y="90" width="330" height="358" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
+    <rect x="470" y="90" width="330" height="406" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
     <path d="M470 102 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#d62828"/>
     <text x="484" y="115" font-size="16" font-weight="700" fill="#ffffff">productos</text>
     
@@ -114,44 +139,50 @@
     <text x="524" y="337" font-size="13" fill="#111821" font-weight="400">imagen *</text>
     <text x="788" y="337" font-size="11" fill="#6b7280" text-anchor="end">varchar(255)</text>
     
-    <text x="524" y="361" font-size="13" fill="#111821" font-weight="400">disponible *</text>
-    <text x="788" y="361" font-size="11" fill="#6b7280" text-anchor="end">tinyint(1)</text>
+    <text x="524" y="361" font-size="13" fill="#111821" font-weight="400">stock *</text>
+    <text x="788" y="361" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
     
-    <text x="524" y="385" font-size="13" fill="#111821" font-weight="400">visible *</text>
-    <text x="788" y="385" font-size="11" fill="#6b7280" text-anchor="end">tinyint(1)</text>
+    <text x="524" y="385" font-size="13" fill="#111821" font-weight="400">stock_minimo *</text>
+    <text x="788" y="385" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
     
-    <text x="524" y="409" font-size="13" fill="#111821" font-weight="400">created_at *</text>
-    <text x="788" y="409" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    <text x="524" y="409" font-size="13" fill="#111821" font-weight="400">disponible</text>
+    <text x="788" y="409" font-size="11" fill="#6b7280" text-anchor="end">tinyint(1)</text>
     
-    <text x="524" y="433" font-size="13" fill="#111821" font-weight="400">updated_at *</text>
-    <text x="788" y="433" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    <text x="524" y="433" font-size="13" fill="#111821" font-weight="400">visible *</text>
+    <text x="788" y="433" font-size="11" fill="#6b7280" text-anchor="end">tinyint(1)</text>
+    
+    <text x="524" y="457" font-size="13" fill="#111821" font-weight="400">created_at *</text>
+    <text x="788" y="457" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    
+    <text x="524" y="481" font-size="13" fill="#111821" font-weight="400">updated_at *</text>
+    <text x="788" y="481" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
   </g>
   <g>
-    <rect x="470" y="520" width="330" height="214" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
-    <path d="M470 532 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#d62828"/>
-    <text x="484" y="545" font-size="16" font-weight="700" fill="#ffffff">detalle_pedido</text>
+    <rect x="470" y="570" width="330" height="214" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
+    <path d="M470 582 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#d62828"/>
+    <text x="484" y="595" font-size="16" font-weight="700" fill="#ffffff">detalle_pedido</text>
     
-    <text x="480" y="575" font-size="10" font-weight="700" fill="#b7791f">PK</text>
-    <text x="524" y="575" font-size="13" fill="#111821" font-weight="700">id *</text>
-    <text x="788" y="575" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
-    <text x="480" y="599" font-size="10" font-weight="700" fill="#2563eb">FK</text>
-    <text x="524" y="599" font-size="13" fill="#111821" font-weight="400">pedido_id *</text>
-    <text x="788" y="599" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
-    <text x="480" y="623" font-size="10" font-weight="700" fill="#2563eb">FK</text>
-    <text x="524" y="623" font-size="13" fill="#111821" font-weight="400">producto_id *</text>
-    <text x="788" y="623" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    <text x="480" y="625" font-size="10" font-weight="700" fill="#b7791f">PK</text>
+    <text x="524" y="625" font-size="13" fill="#111821" font-weight="700">id *</text>
+    <text x="788" y="625" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    <text x="480" y="649" font-size="10" font-weight="700" fill="#2563eb">FK</text>
+    <text x="524" y="649" font-size="13" fill="#111821" font-weight="400">pedido_id *</text>
+    <text x="788" y="649" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    <text x="480" y="673" font-size="10" font-weight="700" fill="#2563eb">FK</text>
+    <text x="524" y="673" font-size="13" fill="#111821" font-weight="400">producto_id *</text>
+    <text x="788" y="673" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
     
-    <text x="524" y="647" font-size="13" fill="#111821" font-weight="400">nombre_producto *</text>
-    <text x="788" y="647" font-size="11" fill="#6b7280" text-anchor="end">varchar(120)</text>
+    <text x="524" y="697" font-size="13" fill="#111821" font-weight="400">nombre_producto *</text>
+    <text x="788" y="697" font-size="11" fill="#6b7280" text-anchor="end">varchar(120)</text>
     
-    <text x="524" y="671" font-size="13" fill="#111821" font-weight="400">precio_unitario *</text>
-    <text x="788" y="671" font-size="11" fill="#6b7280" text-anchor="end">decimal(10,2)</text>
+    <text x="524" y="721" font-size="13" fill="#111821" font-weight="400">precio_unitario *</text>
+    <text x="788" y="721" font-size="11" fill="#6b7280" text-anchor="end">decimal(10,2)</text>
     
-    <text x="524" y="695" font-size="13" fill="#111821" font-weight="400">cantidad *</text>
-    <text x="788" y="695" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
+    <text x="524" y="745" font-size="13" fill="#111821" font-weight="400">cantidad *</text>
+    <text x="788" y="745" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
     
-    <text x="524" y="719" font-size="13" fill="#111821" font-weight="400">subtotal *</text>
-    <text x="788" y="719" font-size="11" fill="#6b7280" text-anchor="end">decimal(10,2)</text>
+    <text x="524" y="769" font-size="13" fill="#111821" font-weight="400">subtotal *</text>
+    <text x="788" y="769" font-size="11" fill="#6b7280" text-anchor="end">decimal(10,2)</text>
   </g>
   <g>
     <rect x="900" y="90" width="330" height="526" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
@@ -202,7 +233,7 @@
     <text x="1218" y="457" font-size="11" fill="#6b7280" text-anchor="end">decimal(10,2)</text>
     
     <text x="954" y="481" font-size="13" fill="#111821" font-weight="400">metodo_pago</text>
-    <text x="1218" y="481" font-size="11" fill="#6b7280" text-anchor="end">enum('tarjeta','yape','plin','whatsapp')</text>
+    <text x="1218" y="481" font-size="11" fill="#6b7280" text-anchor="end">enum(…)</text>
     
     <text x="954" y="505" font-size="13" fill="#111821" font-weight="400">codigo_operacion</text>
     <text x="1218" y="505" font-size="11" fill="#6b7280" text-anchor="end">varchar(20)</text>
@@ -211,13 +242,46 @@
     <text x="1218" y="529" font-size="11" fill="#6b7280" text-anchor="end">char(4)</text>
     
     <text x="954" y="553" font-size="13" fill="#111821" font-weight="400">estado *</text>
-    <text x="1218" y="553" font-size="11" fill="#6b7280" text-anchor="end">enum('Pendiente','Pagado','Entregado')</text>
+    <text x="1218" y="553" font-size="11" fill="#6b7280" text-anchor="end">enum(…)</text>
     
     <text x="954" y="577" font-size="13" fill="#111821" font-weight="400">created_at *</text>
     <text x="1218" y="577" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
     
     <text x="954" y="601" font-size="13" fill="#111821" font-weight="400">updated_at *</text>
     <text x="1218" y="601" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+  </g>
+  <g>
+    <rect x="900" y="690" width="330" height="262" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
+    <path d="M900 702 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#d62828"/>
+    <text x="914" y="715" font-size="16" font-weight="700" fill="#ffffff">movimientos_stock</text>
+    
+    <text x="910" y="745" font-size="10" font-weight="700" fill="#b7791f">PK</text>
+    <text x="954" y="745" font-size="13" fill="#111821" font-weight="700">id *</text>
+    <text x="1218" y="745" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    <text x="910" y="769" font-size="10" font-weight="700" fill="#2563eb">FK</text>
+    <text x="954" y="769" font-size="13" fill="#111821" font-weight="400">producto_id *</text>
+    <text x="1218" y="769" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    
+    <text x="954" y="793" font-size="13" fill="#111821" font-weight="400">tipo *</text>
+    <text x="1218" y="793" font-size="11" fill="#6b7280" text-anchor="end">enum(…)</text>
+    
+    <text x="954" y="817" font-size="13" fill="#111821" font-weight="400">cantidad *</text>
+    <text x="1218" y="817" font-size="11" fill="#6b7280" text-anchor="end">smallint</text>
+    
+    <text x="954" y="841" font-size="13" fill="#111821" font-weight="400">stock_resultante *</text>
+    <text x="1218" y="841" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
+    
+    <text x="954" y="865" font-size="13" fill="#111821" font-weight="400">motivo</text>
+    <text x="1218" y="865" font-size="11" fill="#6b7280" text-anchor="end">varchar(150)</text>
+    <text x="910" y="889" font-size="10" font-weight="700" fill="#2563eb">FK</text>
+    <text x="954" y="889" font-size="13" fill="#111821" font-weight="400">pedido_id</text>
+    <text x="1218" y="889" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    <text x="910" y="913" font-size="10" font-weight="700" fill="#2563eb">FK</text>
+    <text x="954" y="913" font-size="13" fill="#111821" font-weight="400">administrador_id</text>
+    <text x="1218" y="913" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
+    
+    <text x="954" y="937" font-size="13" fill="#111821" font-weight="400">created_at *</text>
+    <text x="1218" y="937" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
   </g>
   <g>
     <rect x="1330" y="90" width="330" height="334" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
@@ -292,48 +356,132 @@
     <text x="1648" y="693" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
   </g>
   <g>
-    <rect x="1760" y="90" width="330" height="238" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
-    <path d="M1760 102 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#d62828"/>
-    <text x="1774" y="115" font-size="16" font-weight="700" fill="#ffffff">administradores</text>
+    <rect x="1330" y="740" width="330" height="238" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
+    <path d="M1330 752 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#d62828"/>
+    <text x="1344" y="765" font-size="16" font-weight="700" fill="#ffffff">administradores</text>
     
-    <text x="1770" y="145" font-size="10" font-weight="700" fill="#b7791f">PK</text>
-    <text x="1814" y="145" font-size="13" fill="#111821" font-weight="700">id *</text>
-    <text x="2078" y="145" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
+    <text x="1340" y="795" font-size="10" font-weight="700" fill="#b7791f">PK</text>
+    <text x="1384" y="795" font-size="13" fill="#111821" font-weight="700">id *</text>
+    <text x="1648" y="795" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
     
-    <text x="1814" y="169" font-size="13" fill="#111821" font-weight="400">nombre *</text>
-    <text x="2078" y="169" font-size="11" fill="#6b7280" text-anchor="end">varchar(100)</text>
+    <text x="1384" y="819" font-size="13" fill="#111821" font-weight="400">nombre *</text>
+    <text x="1648" y="819" font-size="11" fill="#6b7280" text-anchor="end">varchar(100)</text>
     
-    <text x="1814" y="193" font-size="13" fill="#111821" font-weight="400">email *</text>
-    <text x="2078" y="193" font-size="11" fill="#6b7280" text-anchor="end">varchar(160)</text>
+    <text x="1384" y="843" font-size="13" fill="#111821" font-weight="400">email *</text>
+    <text x="1648" y="843" font-size="11" fill="#6b7280" text-anchor="end">varchar(160)</text>
     
-    <text x="1814" y="217" font-size="13" fill="#111821" font-weight="400">password_hash *</text>
-    <text x="2078" y="217" font-size="11" fill="#6b7280" text-anchor="end">char(60)</text>
+    <text x="1384" y="867" font-size="13" fill="#111821" font-weight="400">password_hash *</text>
+    <text x="1648" y="867" font-size="11" fill="#6b7280" text-anchor="end">char(60)</text>
     
-    <text x="1814" y="241" font-size="13" fill="#111821" font-weight="400">activo *</text>
-    <text x="2078" y="241" font-size="11" fill="#6b7280" text-anchor="end">tinyint(1)</text>
+    <text x="1384" y="891" font-size="13" fill="#111821" font-weight="400">activo *</text>
+    <text x="1648" y="891" font-size="11" fill="#6b7280" text-anchor="end">tinyint(1)</text>
     
-    <text x="1814" y="265" font-size="13" fill="#111821" font-weight="400">ultimo_acceso</text>
-    <text x="2078" y="265" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    <text x="1384" y="915" font-size="13" fill="#111821" font-weight="400">ultimo_acceso</text>
+    <text x="1648" y="915" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
     
-    <text x="1814" y="289" font-size="13" fill="#111821" font-weight="400">created_at *</text>
-    <text x="2078" y="289" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    <text x="1384" y="939" font-size="13" fill="#111821" font-weight="400">created_at *</text>
+    <text x="1648" y="939" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
     
-    <text x="1814" y="313" font-size="13" fill="#111821" font-weight="400">updated_at *</text>
-    <text x="2078" y="313" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    <text x="1384" y="963" font-size="13" fill="#111821" font-weight="400">updated_at *</text>
+    <text x="1648" y="963" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
   </g>
   <g>
-    <rect x="1760" y="420" width="330" height="118" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
-    <path d="M1760 432 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#5d6470"/>
-    <text x="1774" y="445" font-size="16" font-weight="700" fill="#ffffff">sessions</text>
+    <rect x="1760" y="90" width="330" height="118" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
+    <path d="M1760 102 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#5d6470"/>
+    <text x="1774" y="115" font-size="16" font-weight="700" fill="#ffffff">sessions</text>
     
-    <text x="1770" y="475" font-size="10" font-weight="700" fill="#b7791f">PK</text>
-    <text x="1814" y="475" font-size="13" fill="#111821" font-weight="700">session_id *</text>
-    <text x="2078" y="475" font-size="11" fill="#6b7280" text-anchor="end">varchar(128)</text>
+    <text x="1770" y="145" font-size="10" font-weight="700" fill="#b7791f">PK</text>
+    <text x="1814" y="145" font-size="13" fill="#111821" font-weight="700">session_id *</text>
+    <text x="2078" y="145" font-size="11" fill="#6b7280" text-anchor="end">varchar(128)</text>
     
-    <text x="1814" y="499" font-size="13" fill="#111821" font-weight="400">expires *</text>
-    <text x="2078" y="499" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    <text x="1814" y="169" font-size="13" fill="#111821" font-weight="400">expires *</text>
+    <text x="2078" y="169" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
     
-    <text x="1814" y="523" font-size="13" fill="#111821" font-weight="400">data</text>
-    <text x="2078" y="523" font-size="11" fill="#6b7280" text-anchor="end">mediumtext</text>
+    <text x="1814" y="193" font-size="13" fill="#111821" font-weight="400">data</text>
+    <text x="2078" y="193" font-size="11" fill="#6b7280" text-anchor="end">mediumtext</text>
+  </g>
+  <g>
+    <rect x="1760" y="270" width="330" height="670" rx="12" fill="#ffffff" stroke="#e3d3d5" stroke-width="1.5"/>
+    <path d="M1760 282 a12 12 0 0 1 12 -12 h306 a12 12 0 0 1 12 12 v26 h-330 z" fill="#d62828"/>
+    <text x="1774" y="295" font-size="16" font-weight="700" fill="#ffffff">reclamaciones</text>
+    
+    <text x="1770" y="325" font-size="10" font-weight="700" fill="#b7791f">PK</text>
+    <text x="1814" y="325" font-size="13" fill="#111821" font-weight="700">id *</text>
+    <text x="2078" y="325" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    
+    <text x="1814" y="349" font-size="13" fill="#111821" font-weight="400">codigo</text>
+    <text x="2078" y="349" font-size="11" fill="#6b7280" text-anchor="end">varchar(16)</text>
+    
+    <text x="1814" y="373" font-size="13" fill="#111821" font-weight="400">tipo *</text>
+    <text x="2078" y="373" font-size="11" fill="#6b7280" text-anchor="end">enum('Reclamo','Queja')</text>
+    <text x="1770" y="397" font-size="10" font-weight="700" fill="#2563eb">FK</text>
+    <text x="1814" y="397" font-size="13" fill="#111821" font-weight="400">cliente_id</text>
+    <text x="2078" y="397" font-size="11" fill="#6b7280" text-anchor="end">int unsigned</text>
+    
+    <text x="1814" y="421" font-size="13" fill="#111821" font-weight="400">consumidor_nombres *</text>
+    <text x="2078" y="421" font-size="11" fill="#6b7280" text-anchor="end">varchar(80)</text>
+    
+    <text x="1814" y="445" font-size="13" fill="#111821" font-weight="400">consumidor_apellidos *</text>
+    <text x="2078" y="445" font-size="11" fill="#6b7280" text-anchor="end">varchar(80)</text>
+    
+    <text x="1814" y="469" font-size="13" fill="#111821" font-weight="400">tipo_documento *</text>
+    <text x="2078" y="469" font-size="11" fill="#6b7280" text-anchor="end">enum(…)</text>
+    
+    <text x="1814" y="493" font-size="13" fill="#111821" font-weight="400">numero_documento *</text>
+    <text x="2078" y="493" font-size="11" fill="#6b7280" text-anchor="end">varchar(12)</text>
+    
+    <text x="1814" y="517" font-size="13" fill="#111821" font-weight="400">domicilio *</text>
+    <text x="2078" y="517" font-size="11" fill="#6b7280" text-anchor="end">varchar(200)</text>
+    
+    <text x="1814" y="541" font-size="13" fill="#111821" font-weight="400">telefono *</text>
+    <text x="2078" y="541" font-size="11" fill="#6b7280" text-anchor="end">varchar(15)</text>
+    
+    <text x="1814" y="565" font-size="13" fill="#111821" font-weight="400">email *</text>
+    <text x="2078" y="565" font-size="11" fill="#6b7280" text-anchor="end">varchar(160)</text>
+    
+    <text x="1814" y="589" font-size="13" fill="#111821" font-weight="400">es_menor *</text>
+    <text x="2078" y="589" font-size="11" fill="#6b7280" text-anchor="end">tinyint(1)</text>
+    
+    <text x="1814" y="613" font-size="13" fill="#111821" font-weight="400">apoderado_nombre</text>
+    <text x="2078" y="613" font-size="11" fill="#6b7280" text-anchor="end">varchar(160)</text>
+    
+    <text x="1814" y="637" font-size="13" fill="#111821" font-weight="400">tipo_bien *</text>
+    <text x="2078" y="637" font-size="11" fill="#6b7280" text-anchor="end">enum(…)</text>
+    
+    <text x="1814" y="661" font-size="13" fill="#111821" font-weight="400">pedido_codigo</text>
+    <text x="2078" y="661" font-size="11" fill="#6b7280" text-anchor="end">varchar(12)</text>
+    
+    <text x="1814" y="685" font-size="13" fill="#111821" font-weight="400">monto_reclamado</text>
+    <text x="2078" y="685" font-size="11" fill="#6b7280" text-anchor="end">decimal(10,2)</text>
+    
+    <text x="1814" y="709" font-size="13" fill="#111821" font-weight="400">descripcion_bien *</text>
+    <text x="2078" y="709" font-size="11" fill="#6b7280" text-anchor="end">varchar(500)</text>
+    
+    <text x="1814" y="733" font-size="13" fill="#111821" font-weight="400">detalle *</text>
+    <text x="2078" y="733" font-size="11" fill="#6b7280" text-anchor="end">text</text>
+    
+    <text x="1814" y="757" font-size="13" fill="#111821" font-weight="400">pedido_consumidor *</text>
+    <text x="2078" y="757" font-size="11" fill="#6b7280" text-anchor="end">text</text>
+    
+    <text x="1814" y="781" font-size="13" fill="#111821" font-weight="400">fecha_limite *</text>
+    <text x="2078" y="781" font-size="11" fill="#6b7280" text-anchor="end">date</text>
+    
+    <text x="1814" y="805" font-size="13" fill="#111821" font-weight="400">estado *</text>
+    <text x="2078" y="805" font-size="11" fill="#6b7280" text-anchor="end">enum(…)</text>
+    
+    <text x="1814" y="829" font-size="13" fill="#111821" font-weight="400">respuesta</text>
+    <text x="2078" y="829" font-size="11" fill="#6b7280" text-anchor="end">text</text>
+    
+    <text x="1814" y="853" font-size="13" fill="#111821" font-weight="400">fecha_respuesta</text>
+    <text x="2078" y="853" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    <text x="1770" y="877" font-size="10" font-weight="700" fill="#2563eb">FK</text>
+    <text x="1814" y="877" font-size="13" fill="#111821" font-weight="400">administrador_id</text>
+    <text x="2078" y="877" font-size="11" fill="#6b7280" text-anchor="end">smallint unsigned</text>
+    
+    <text x="1814" y="901" font-size="13" fill="#111821" font-weight="400">created_at *</text>
+    <text x="2078" y="901" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
+    
+    <text x="1814" y="925" font-size="13" fill="#111821" font-weight="400">updated_at *</text>
+    <text x="2078" y="925" font-size="11" fill="#6b7280" text-anchor="end">datetime</text>
   </g>
 </svg>

@@ -33,4 +33,11 @@ const limitarPagos = crearLimitador({
   mensaje: 'Hiciste demasiados intentos de pago. Espera 15 minutos o elige pagar por WhatsApp.',
 });
 
-module.exports = { limitarAcceso, limitarApiCarrito, limitarPagos };
+// Evita que se llene el Libro de Reclamaciones con envíos automáticos.
+const limitarReclamos = crearLimitador({
+  minutos: 60,
+  maximo: 10,
+  mensaje: 'Enviaste demasiadas hojas en poco tiempo. Espera una hora o escríbenos por WhatsApp.',
+});
+
+module.exports = { limitarAcceso, limitarApiCarrito, limitarPagos, limitarReclamos };

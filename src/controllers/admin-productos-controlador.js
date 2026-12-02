@@ -4,22 +4,29 @@ const {
   cambiarVisibilidad,
 } = require('../models/producto-admin-modelo');
 const { listarCategorias } = require('../models/categoria-modelo');
+const {
+  TIPOS_MANUALES,
+  listarMovimientos,
+  registrarMovimientoManual,
+} = require('../models/stock-modelo');
 const { registrarProducto, editarProducto } = require('../services/producto-admin-servicio');
 const { limpiarCacheCategorias } = require('../middlewares/datos-globales');
 const { obtenerErrores } = require('../middlewares/validacion');
 const { TAMANO_MAXIMO_MB } = require('../middlewares/subir-imagen');
 const { rutaSegura } = require('../utils/redireccion');
 
+const FILTROS = ['visibles', 'ocultos', 'stock-bajo', 'agotados'];
+
 async function listar(req, res) {
-  const visibilidad = ['visibles', 'ocultos'].includes(req.query.ver) ? req.query.ver : '';
+  const filtro = FILTROS.includes(req.query.ver) ? req.query.ver : '';
   const buscar = String(req.query.buscar || '')
     .trim()
     .slice(0, 60);
   res.render('admin/productos', {
     titulo: 'Productos | Panel Perú Flowers',
     seccion: 'productos',
-    productos: await listarProductosAdmin({ visibilidad, buscar }),
-    visibilidad,
+    productos: await listarProductosAdmin({ filtro, buscar }),
+    filtro,
     buscar,
     // Para volver a la misma lista (con sus filtros) después de ocultar o mostrar un producto.
     rutaVolver: req.originalUrl,
@@ -48,14 +55,14 @@ function valoresDeProducto(producto) {
     precioOferta: producto.precio_oferta || '',
     categoriaId: producto.categoria_id,
     ocasiones: producto.ocasiones,
-    disponible: Boolean(producto.disponible),
+    stockMinimo: producto.stock_minimo,
     visible: Boolean(producto.visible),
   };
 }
 
 function mostrarNuevo(req, res) {
   return renderizarFormulario(res, {
-    valores: { disponible: true, visible: true, ocasiones: [] },
+    valores: { visible: true, ocasiones: [], stockInicial: 10, stockMinimo: 3 },
   });
 }
 
@@ -77,7 +84,7 @@ async function guardar(req, res, producto) {
     if (producto) {
       await editarProducto(producto, req.body, req.file);
     } else {
-      await registrarProducto(req.body, req.file);
+      await registrarProducto(req.body, req.file, req.session.adminId);
     }
   } catch (error) {
     if (!error.expose) {
@@ -136,8 +143,53 @@ async function alternarVisibilidad(req, res) {
   res.redirect(volver.startsWith('/admin/productos') ? volver : '/admin/productos');
 }
 
+// HU12: stock del producto y su historial de movimientos (kardex).
+async function mostrarStock(req, res, { valores = {}, errores = {}, estado = 200 } = {}) {
+  res.status(estado).render('admin/producto-stock', {
+    titulo: `Stock de ${req.producto.nombre} | Panel Perú Flowers`,
+    seccion: 'productos',
+    producto: req.producto,
+    movimientos: await listarMovimientos(req.producto.id),
+    tipos: TIPOS_MANUALES,
+    valores: { tipo: 'Entrada', ...valores },
+    errores,
+  });
+}
+
+async function registrarMovimiento(req, res) {
+  const errores = obtenerErrores(req);
+  if (errores) {
+    return mostrarStock(req, res, { valores: req.body, errores, estado: 422 });
+  }
+  const { tipo, cantidad, motivo } = req.body;
+  try {
+    const { cambio, stock } = await registrarMovimientoManual(req.producto.id, {
+      tipo,
+      cantidad,
+      motivo: motivo || null,
+      administradorId: req.session.adminId,
+    });
+    req.session.aviso = {
+      tipo: 'exito',
+      texto: `${tipo} registrada (${cambio > 0 ? '+' : ''}${cambio}). Stock actual: ${stock}.`,
+    };
+  } catch (error) {
+    if (!error.expose) {
+      throw error;
+    }
+    return mostrarStock(req, res, {
+      valores: req.body,
+      errores: { [error.campo || 'cantidad']: error.message },
+      estado: error.status || 422,
+    });
+  }
+  res.redirect(`/admin/productos/${req.producto.id}/stock`);
+}
+
 module.exports = {
   listar,
+  mostrarStock: (req, res) => mostrarStock(req, res),
+  registrarMovimiento,
   mostrarNuevo,
   crear,
   cargarProducto,

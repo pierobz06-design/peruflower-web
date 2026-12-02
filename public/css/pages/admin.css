@@ -318,10 +318,61 @@ body.admin {
   color: var(--color-blanco);
 }
 
-.boton--chico {
-  min-height: 36px;
-  padding: 6px 16px;
-  font-size: var(--texto-xs);
+/* Control de stock (HU12) */
+.insignia--stock-bajo {
+  background: #fff3cd;
+  color: #7a5200;
+}
+
+.insignia--movimiento-entrada,
+.insignia--movimiento-devolucion {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.insignia--movimiento-venta {
+  background: #e0e7ff;
+  color: #1e3a8a;
+}
+
+.insignia--movimiento-merma {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.insignia--movimiento-ajuste {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.stock-cifra {
+  font-size: var(--texto-base);
+}
+
+.stock-cifra--bajo {
+  color: #b45309;
+}
+
+.stock-cifra--agotado {
+  color: var(--color-error);
+}
+
+.cantidad-suma {
+  color: var(--color-exito);
+  font-weight: 700;
+}
+
+.cantidad-resta {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.admin-indicador--alerta a {
+  border-color: #e0a800;
+}
+
+.admin-indicador--agotado a {
+  border-color: var(--color-error);
 }
 
 /* Filtros */
@@ -585,6 +636,11 @@ body.admin {
 .opcion-estado--entregado:has(input:checked) {
   border-color: #3b5bdb;
   background: #eef2ff;
+}
+
+.opcion-estado--cancelado:has(input:checked) {
+  border-color: #6b7280;
+  background: #f3f4f6;
 }
 
 /* Ingreso al panel */

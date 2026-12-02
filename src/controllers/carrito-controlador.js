@@ -30,7 +30,7 @@ async function apiAgregarProducto(req, res) {
 }
 
 async function apiActualizarCantidad(req, res) {
-  actualizarCantidad(req.session, req.params.productoId, req.body.cantidad);
+  await actualizarCantidad(req.session, req.params.productoId, req.body.cantidad);
   res.json({ carrito: await obtenerResumenCarrito(req.session) });
 }
 

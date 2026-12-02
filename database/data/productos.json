@@ -9,7 +9,7 @@
     "precioOferta": null,
     "categoria": "Para Mamá",
     "ocasiones": ["Para Mamá", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-de-lilium-rosado.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-m26-11/"
   },
@@ -23,7 +23,7 @@
     "precioOferta": null,
     "categoria": "Para Mamá",
     "ocasiones": ["Para Mamá", "Arreglos"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/canasta-de-rosas-feliz-dia.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/canasta-m26-2/"
   },
@@ -37,7 +37,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/rosas-rojas-con-mini-globo.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-cs26-09/"
   },
@@ -51,7 +51,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-de-10-rosas-rojas-con-osito.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-cs26-08/"
   },
@@ -65,7 +65,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/arreglo-de-rosas-hortensia-y-osito.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-cs26-07/"
   },
@@ -79,7 +79,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Box", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/sombrerera-de-rosas-y-gerberas.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-cs26-06/"
   },
@@ -93,7 +93,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Box", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/sombrerera-de-rosas-con-osito.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-cs26-05/"
   },
@@ -107,7 +107,7 @@
     "precioOferta": null,
     "categoria": "Para Mamá",
     "ocasiones": ["Para Mamá", "Arreglos", "Box", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/caja-de-tulipanes-rosas-y-lilium.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-cs26-04/"
   },
@@ -121,7 +121,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-de-rosas-blancas-y-crisantemos.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-cs26-03/"
   },
@@ -135,7 +135,7 @@
     "precioOferta": null,
     "categoria": "Para Mamá",
     "ocasiones": ["Para Mamá", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-de-rosas-y-crisantemos.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-cs26-02/"
   },
@@ -149,7 +149,7 @@
     "precioOferta": null,
     "categoria": "Para Mamá",
     "ocasiones": ["Para Mamá", "Arreglos", "Box", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/caja-de-tulipanes-rojos.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-cs26-01/"
   },
@@ -163,7 +163,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/lagrima-de-rosas-lirio-y-astromelias.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/lagrima-de-rosas-lirio-y-astromelias/"
   },
@@ -177,7 +177,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Box", "Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/arreglo-movible-de-lirio.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-movible-de-lirio/"
   },
@@ -191,7 +191,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/manto-de-rosas-astromelias-y-lirio.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/manto-de-rosas-astromelias-y-lirio/"
   },
@@ -205,7 +205,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/corona-de-gerberas-rosas-y-lirio.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/corona-de-gerberas-rosas-y-lirio/"
   },
@@ -219,7 +219,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/manto-de-rosas-y-lirios.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/manto-de-rosas-y-lirios/"
   },
@@ -233,7 +233,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/corona-de-flores-silvestres.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/corona-de-flores-silvestres/"
   },
@@ -247,7 +247,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/corona-de-hortensias-y-rosas.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/corona-de-hortensias-y-rosas/"
   },
@@ -261,7 +261,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/corona-de-rosas-y-lirios.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/corona-de-rosas-y-lirios/"
   },
@@ -275,7 +275,7 @@
     "precioOferta": null,
     "categoria": "Condolencias",
     "ocasiones": ["Condolencias"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/corona-de-rosas-astromelias-y-lirios.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/corona-de-rosas-astromelias-y-lirios/"
   },
@@ -289,7 +289,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-rosas-con-girasoles.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-rosas-con-girasoles/"
   },
@@ -303,7 +303,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/tulipanes-en-maceta.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/tulipanes-en-maceta/"
   },
@@ -317,7 +317,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-dueto-de-tulipanes.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-dueto-de-tulipanes/"
   },
@@ -331,7 +331,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-rosas-con-gerbera.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-rosas-con-gerbera/"
   },
@@ -345,7 +345,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Box", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/tulipanes-en-sombrerera.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/tulipanes-en-sombrerera/"
   },
@@ -359,7 +359,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-lirio-perfumado-blanco.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-lirio-perfumado-blanco/"
   },
@@ -373,7 +373,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-lirio-perfumado.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-lirio-perfumado/"
   },
@@ -387,7 +387,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-de-20-rosas-con-flores-de-campo.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-de-20-rosas-con-flores-de-campo/"
   },
@@ -401,7 +401,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/campestre-de-margaritas.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/campestre-de-margaritas/"
   },
@@ -415,7 +415,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-en-tono-fucsia-con-rosas.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-en-tono-fucsia-con-rosas/"
   },
@@ -429,7 +429,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-con-gerbera-naranja-en-florero.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-con-gerbera-naranja-en-florero/"
   },
@@ -443,7 +443,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-rosas-blancas-con-tulipanes.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-rosas-blancas-con-tulipanes/"
   },
@@ -457,7 +457,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-tono-rosado-en-florero.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-tono-rosado-en-florero/"
   },
@@ -471,7 +471,7 @@
     "precioOferta": null,
     "categoria": "Cumpleaños",
     "ocasiones": ["Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/ramo-20-rosas.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/ramo-20-rosas/"
   },
@@ -485,7 +485,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/arreglo-50-rosas-en-canasta.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-50-rosas-en-canasta/"
   },
@@ -499,7 +499,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos", "Cumpleaños"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/arreglo-3-colores-de-rosa-en-canasta.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-3-colores-de-rosa-en-canasta/"
   },
@@ -513,7 +513,7 @@
     "precioOferta": null,
     "categoria": "Arreglos",
     "ocasiones": ["Arreglos"],
-    "disponible": true,
+    "stock": 10,
     "imagen": "/img/productos/arreglo-de-rosas-moab-en-florero.webp",
     "urlOriginal": "https://peruflowers.com.pe/producto/arreglo-de-rosas-moab-en-florero/"
   }

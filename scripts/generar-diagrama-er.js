@@ -15,12 +15,14 @@ const POSICIONES = {
   categorias: [40, 90],
   producto_categorias: [40, 470],
   productos: [470, 90],
-  detalle_pedido: [470, 520],
+  detalle_pedido: [470, 570],
   pedidos: [900, 90],
+  movimientos_stock: [900, 690],
   clientes: [1330, 90],
   zonas_entrega: [1330, 470],
-  administradores: [1760, 90],
-  sessions: [1760, 420],
+  administradores: [1330, 740],
+  sessions: [1760, 90],
+  reclamaciones: [1760, 270],
 };
 const ANCHO_TABLA = 330;
 const ALTO_CABECERA = 38;
@@ -35,6 +37,9 @@ const COLORES = {
   fk: '#2563eb',
   linea: '#9a2c2c',
 };
+
+// Los ENUM largos se resumen para que no se monten sobre el nombre de la columna.
+const tipoCorto = (tipo) => (tipo.startsWith('enum(') && tipo.length > 24 ? 'enum(…)' : tipo);
 
 const escapar = (texto) =>
   String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -80,7 +85,7 @@ function dibujarTabla(nombre, columnas, foraneas) {
       return `
     ${marcas.map(([texto, color], posicion) => `<text x="${x + 10 + posicion * 20}" y="${yFila}" font-size="10" font-weight="700" fill="${color}">${texto}</text>`).join('')}
     <text x="${x + 54}" y="${yFila}" font-size="13" fill="${COLORES.texto}" font-weight="${esPk ? 700 : 400}">${escapar(columna.columna)}${columna.nulo === 'YES' ? '' : ' *'}</text>
-    <text x="${x + ANCHO_TABLA - 12}" y="${yFila}" font-size="11" fill="${COLORES.suave}" text-anchor="end">${escapar(columna.tipo)}</text>`;
+    <text x="${x + ANCHO_TABLA - 12}" y="${yFila}" font-size="11" fill="${COLORES.suave}" text-anchor="end">${escapar(tipoCorto(columna.tipo))}</text>`;
     })
     .join('');
   return `
@@ -144,7 +149,7 @@ async function generar() {
         ([nombre, [, y]]) => y + ALTO_CABECERA + tablas[nombre].length * ALTO_FILA,
       ),
     ) + 80;
-  const anchoTotal = POSICIONES.administradores[0] + ANCHO_TABLA + 40;
+  const anchoTotal = Math.max(...Object.values(POSICIONES).map(([x]) => x)) + ANCHO_TABLA + 40;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${anchoTotal}" height="${altoTotal}" viewBox="0 0 ${anchoTotal} ${altoTotal}" font-family="Segoe UI, Arial, sans-serif">
   <rect width="100%" height="100%" fill="#fff8f9"/>

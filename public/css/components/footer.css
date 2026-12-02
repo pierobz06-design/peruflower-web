@@ -106,3 +106,16 @@
     grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
   }
 }
+
+/* Enlace al Libro de Reclamaciones (HU15) */
+.pie__libro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.pie__libro .icono {
+  width: 20px;
+  height: 20px;
+}

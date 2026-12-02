@@ -1,0 +1,54 @@
+<%- include('partials/cabeza') %>
+<% const filtros = [{ valor: '', texto: 'Todas' }, { valor: 'Pendiente', texto: 'Por responder' }, { valor: 'vencidas', texto: 'Fuera de plazo' }, { valor: 'Respondido', texto: 'Respondidas' }]; %>
+<div class="admin-distribucion">
+  <%- include('partials/barra') %>
+  <main id="contenido" class="admin-contenido">
+    <div class="admin-cabecera">
+      <div>
+        <h1 class="admin-titulo">Libro de Reclamaciones</h1>
+        <p class="admin-subtitulo">Reclamos y quejas registrados en la página. Cada hoja debe responderse en un máximo de 15 días hábiles.</p>
+      </div>
+    </div>
+
+    <form class="admin-filtros" action="/admin/reclamaciones" method="get" role="search">
+      <div class="chips" role="group" aria-label="Mostrar">
+        <% for (const f of filtros) { %>
+        <a class="chip<%= estado === f.valor ? ' es-activo' : '' %>" href="/admin/reclamaciones<%= f.valor ? '?estado=' + f.valor : '' %>" <%- estado === f.valor ? 'aria-current="true"' : '' %>><%= f.texto %></a>
+        <% } %>
+      </div>
+      <% if (estado) { %><input type="hidden" name="estado" value="<%= estado %>"><% } %>
+      <label class="oculto-visual" for="buscar-reclamacion">Buscar por hoja, nombre, correo, documento o pedido</label>
+      <input class="entrada admin-filtros__buscar" id="buscar-reclamacion" type="search" name="buscar" value="<%= buscar %>" placeholder="Hoja, nombre, correo, documento o pedido" maxlength="60">
+      <button class="boton boton--contorno" type="submit">Buscar</button>
+    </form>
+
+    <section class="admin-tarjeta" aria-label="Lista de hojas de reclamación">
+      <p class="admin-total"><%= reclamaciones.length %> hojas</p>
+      <% if (reclamaciones.length === 0) { %>
+      <p class="admin-vacio">No hay hojas con ese filtro.</p>
+      <% } else { %>
+      <div class="tabla-desplazable">
+        <table class="tabla">
+          <thead>
+            <tr><th scope="col">Hoja</th><th scope="col">Tipo</th><th scope="col">Consumidor</th><th scope="col">Registrada</th><th scope="col">Plazo</th><th scope="col">Estado</th></tr>
+          </thead>
+          <tbody>
+            <% for (const r of reclamaciones) { %>
+            <% const vencida = r.estado === 'Pendiente' && r.fecha_limite < hoy; %>
+            <tr>
+              <td><a class="enlace" href="/admin/reclamaciones/<%= r.codigo %>"><%= r.codigo %></a></td>
+              <td><%= r.tipo %></td>
+              <td><%= r.consumidor_nombres %> <%= r.consumidor_apellidos %><span class="tabla__secundario"><%= r.email %><%= r.pedido_codigo ? ' · ' + r.pedido_codigo : '' %></span></td>
+              <td><%= r.created_at.slice(0, 10) %></td>
+              <td><%= r.fecha_limite %><% if (vencida) { %><span class="insignia insignia--agotado">Fuera de plazo</span><% } %></td>
+              <td><span class="insignia <%= r.estado === 'Respondido' ? 'insignia--visible' : 'insignia--stock-bajo' %>"><%= r.estado === 'Respondido' ? 'Respondida' : 'Por responder' %></span></td>
+            </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </section>
+  </main>
+</div>
+<%- include('partials/cierre') %>

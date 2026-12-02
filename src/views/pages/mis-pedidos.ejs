@@ -1,0 +1,60 @@
+<%- include('../partials/cabeza') %>
+<%- include('../partials/header') %>
+
+<main id="contenido" class="pagina-compra">
+  <div class="contenedor">
+    <h1 class="pagina-compra__titulo">Mis pedidos</h1>
+
+    <% if (pedidos.length === 0) { %>
+    <section class="tarjeta-compra mis-pedidos__vacio">
+      <p>Todavía no tienes pedidos. Cuando compres, aquí verás su estado y su detalle.</p>
+      <a class="boton boton--primario" href="/catalogo">Ver el catálogo</a>
+    </section>
+    <% } else { %>
+    <p class="mis-pedidos__resumen">
+      <%= pedidos.length %> <%= pedidos.length === 1 ? 'pedido' : 'pedidos' %> · Total comprado (pagados y entregados): <strong><%= totalGastado %></strong>
+    </p>
+    <ul class="mis-pedidos">
+      <% for (const pedido of pedidos) { %>
+      <li class="tarjeta-compra pedido-historial">
+        <div class="pedido-historial__cabecera">
+          <div>
+            <h2 class="pedido-historial__codigo"><%= pedido.codigo %></h2>
+            <p class="pedido-historial__fecha">Pedido el <%= pedido.fechaPedidoTexto %></p>
+          </div>
+          <%- include('../partials/estado', { estado: pedido.estado }) %>
+        </div>
+
+        <ul class="pedido-historial__productos">
+          <% for (const linea of pedido.productos) { %>
+          <li>
+            <img src="<%= linea.miniatura %>" alt="" width="600" height="600" loading="lazy" decoding="async">
+            <span>
+              <% if (linea.visible) { %><a class="enlace" href="/producto/<%= linea.slug %>"><%= linea.nombre_producto %></a><% } else { %><%= linea.nombre_producto %><% } %>
+              <span class="pedido-historial__cantidad">× <%= linea.cantidad %></span>
+            </span>
+          </li>
+          <% } %>
+        </ul>
+
+        <dl class="pedido-historial__datos">
+          <div><dt>Entrega</dt><dd><%= pedido.fechaEntregaTexto %> · <%= pedido.horario_entrega %> · <%= pedido.distrito %></dd></div>
+          <div><dt>Pago</dt><dd><%= pedido.metodoPagoTexto %></dd></div>
+          <div><dt>Total</dt><dd><strong><%= pedido.totalTexto %></strong></dd></div>
+        </dl>
+
+        <div class="pedido-historial__acciones">
+          <% if (pedido.porPagar) { %>
+          <a class="boton boton--primario boton--chico" href="<%= pedido.enlace %>">Elegir método de pago</a>
+          <% } else { %>
+          <a class="boton boton--contorno boton--chico" href="<%= pedido.enlace %>">Ver detalle</a>
+          <% } %>
+        </div>
+      </li>
+      <% } %>
+    </ul>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/cierre') %>

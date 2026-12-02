@@ -1,4 +1,8 @@
 const { buscarClientePorEmail, crearCliente } = require('../models/cliente-modelo');
+const { listarPedidosDeCliente } = require('../models/pedido-modelo');
+const { NOMBRES_METODO } = require('../utils/formato-pedido');
+const { formatearPrecio } = require('../utils/formato');
+const { formatearFechaLarga } = require('../utils/fechas');
 const { obtenerErrores } = require('../middlewares/validacion');
 const { regenerarSesion, guardarSesion } = require('../middlewares/sesion');
 const { rutaSegura } = require('../utils/redireccion');
@@ -102,4 +106,39 @@ async function salir(req, res) {
   res.redirect('/');
 }
 
-module.exports = { mostrarRegistro, registrar, mostrarIngreso, ingresar, salir };
+/** Un pedido sin método de pago todavía se puede pagar; los demás se ven en su confirmación. */
+function enlaceDePedido(pedido) {
+  return pedido.estado === 'Pendiente' && !pedido.metodo_pago
+    ? `/pedido/${pedido.codigo}/pago`
+    : `/pedido/${pedido.codigo}/confirmacion`;
+}
+
+// HU13: historial de compras del cliente con sesión iniciada.
+async function mostrarMisPedidos(req, res) {
+  const pedidos = await listarPedidosDeCliente(req.session.clienteId);
+  res.render('pages/mis-pedidos', {
+    titulo: 'Mis pedidos | Perú Flowers',
+    descripcion: 'Historial de tus compras en Perú Flowers.',
+    estilos: ['pedido', 'mis-pedidos'],
+    pedidos: pedidos.map((pedido) => ({
+      ...pedido,
+      enlace: enlaceDePedido(pedido),
+      porPagar: pedido.estado === 'Pendiente' && !pedido.metodo_pago,
+      totalTexto: formatearPrecio(pedido.total),
+      fechaPedidoTexto: formatearFechaLarga(pedido.created_at),
+      fechaEntregaTexto: formatearFechaLarga(pedido.fecha_entrega),
+      metodoPagoTexto: NOMBRES_METODO[pedido.metodo_pago] || 'Sin elegir',
+      productos: pedido.productos.map((linea) => ({
+        ...linea,
+        miniatura: linea.imagen.replace('/img/productos/', '/img/productos/miniaturas/'),
+      })),
+    })),
+    totalGastado: formatearPrecio(
+      pedidos
+        .filter((pedido) => pedido.estado === 'Pagado' || pedido.estado === 'Entregado')
+        .reduce((total, pedido) => total + Number(pedido.total), 0),
+    ),
+  });
+}
+
+module.exports = { mostrarRegistro, registrar, mostrarIngreso, ingresar, salir, mostrarMisPedidos };

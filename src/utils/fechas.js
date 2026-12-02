@@ -16,6 +16,23 @@ function sumarDias(fechaIso, dias) {
   return fecha.toISOString().slice(0, 10);
 }
 
+/**
+ * Suma días hábiles (de lunes a viernes) a una fecha AAAA-MM-DD.
+ * No descuenta feriados: el plazo real puede ser uno o dos días mayor en semanas con feriado.
+ */
+function sumarDiasHabiles(fechaIso, dias) {
+  let fecha = fechaIso;
+  let restantes = dias;
+  while (restantes > 0) {
+    fecha = sumarDias(fecha, 1);
+    const diaSemana = new Date(`${fecha}T12:00:00Z`).getUTCDay();
+    if (diaSemana !== 0 && diaSemana !== 6) {
+      restantes -= 1;
+    }
+  }
+  return fecha;
+}
+
 const formateadorLargo = new Intl.DateTimeFormat('es-PE', {
   timeZone: 'UTC',
   weekday: 'long',
@@ -29,4 +46,4 @@ function formatearFechaLarga(fechaIso) {
   return formateadorLargo.format(new Date(`${String(fechaIso).slice(0, 10)}T12:00:00Z`));
 }
 
-module.exports = { fechaHoyLima, sumarDias, formatearFechaLarga };
+module.exports = { fechaHoyLima, sumarDias, sumarDiasHabiles, formatearFechaLarga };

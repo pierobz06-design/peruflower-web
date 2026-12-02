@@ -7,19 +7,23 @@ Tecnologías: HTML, CSS y JavaScript · Node.js + Express · MySQL 8.4 · EJS.
 
 ## Historias de usuario implementadas
 
-| HU   | Qué hace                                                        | Dónde verlo                                                |
-| ---- | --------------------------------------------------------------- | ---------------------------------------------------------- |
-| HU01 | Catálogo con foto, nombre y precio                              | `/catalogo`                                                |
-| HU02 | Filtros por ocasión y por rango de presupuesto                  | `/catalogo` (ocasiones con imágenes y panel "Presupuesto") |
-| HU03 | Detalle de cada arreglo                                         | `/producto/ramo-20-rosas`                                  |
-| HU04 | Botón flotante de WhatsApp con el producto que se está viendo   | Botón verde en todas las páginas                           |
-| HU05 | Panel: agregar, editar, ocultar productos y subir su foto       | `/admin/productos`                                         |
-| HU06 | Registro e inicio de sesión con correo y política de privacidad | `/registro` · `/ingresar`                                  |
-| HU07 | Carrito que se mantiene al recargar                             | Ícono del carrito · `/carrito`                             |
-| HU08 | Formulario de entrega con validaciones                          | `/pedido/entrega`                                          |
-| HU09 | Costo de envío automático según el distrito                     | `/pedido/entrega`                                          |
-| HU10 | Panel: pedidos con filtros, detalle y cambio de estado          | `/admin/pedidos`                                           |
-| HU11 | Pago con tarjeta (simulado), Yape/Plin o WhatsApp               | `/pedido/PF-000001/pago` y su confirmación                 |
+| HU   | Qué hace                                                                                  | Dónde verlo                                                |
+| ---- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| HU01 | Catálogo con foto, nombre y precio                                                        | `/catalogo`                                                |
+| HU02 | Filtros por ocasión y por rango de presupuesto                                            | `/catalogo` (ocasiones con imágenes y panel "Presupuesto") |
+| HU03 | Detalle de cada arreglo                                                                   | `/producto/ramo-20-rosas`                                  |
+| HU04 | Botón flotante de WhatsApp con el producto que se está viendo                             | Botón verde en todas las páginas                           |
+| HU05 | Panel: agregar, editar, ocultar productos y subir su foto                                 | `/admin/productos`                                         |
+| HU06 | Registro e inicio de sesión con correo y política de privacidad                           | `/registro` · `/ingresar`                                  |
+| HU07 | Carrito que se mantiene al recargar                                                       | Ícono del carrito · `/carrito`                             |
+| HU08 | Formulario de entrega con validaciones                                                    | `/pedido/entrega`                                          |
+| HU09 | Costo de envío automático según el distrito                                               | `/pedido/entrega`                                          |
+| HU10 | Panel: pedidos con filtros, detalle y cambio de estado                                    | `/admin/pedidos`                                           |
+| HU11 | Pago con tarjeta (simulado), Yape/Plin o WhatsApp                                         | `/pedido/PF-000001/pago` y su confirmación                 |
+| HU12 | Control de stock: descuento por venta, entradas, mermas, ajustes y devolución al cancelar | `/admin/productos` (botón "Stock")                         |
+| HU13 | Historial de compras del cliente con estado y detalle de cada pedido                      | `/mis-pedidos` (menú de la cuenta)                         |
+| HU14 | Correo de confirmación del pedido al elegir el método de pago                             | Carpeta `correos/` (o la bandeja del cliente si hay SMTP)  |
+| HU15 | Libro de Reclamaciones virtual: hoja con copia por correo y respuesta desde el panel      | `/libro-de-reclamaciones` · `/admin/reclamaciones`         |
 
 ---
 
@@ -40,6 +44,8 @@ Tecnologías: HTML, CSS y JavaScript · Node.js + Express · MySQL 8.4 · EJS.
    - `DB_PASSWORD`: la contraseña del usuario `root` de MySQL.
    - `SESSION_SECRET`: una frase larga y aleatoria (mínimo 32 caracteres).
    - `WHATSAPP_NUMERO`, `YAPE_PLIN_NUMERO` y `YAPE_PLIN_TITULAR`: los datos del negocio.
+   - `NEGOCIO_RAZON_SOCIAL` y `NEGOCIO_RUC`: aparecen en el Libro de Reclamaciones.
+   - `SMTP_*` y `CORREO_REMITENTE` (opcional): el servidor de correo. Si `SMTP_HOST` queda vacío, los correos no se envían: se guardan en la carpeta `correos/` (un `.html` para verlo en el navegador y un `.eml` para abrirlo con Outlook).
 4. **Crea la base de datos** con sus tablas, los 37 productos, las zonas de entrega y el administrador de prueba:
    ```bash
    npm run db:init
@@ -79,17 +85,19 @@ Tecnologías: HTML, CSS y JavaScript · Node.js + Express · MySQL 8.4 · EJS.
 
 ### Qué guarda cada tabla
 
-| Tabla                 | Qué guarda                                                                                                                              |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `categorias`          | Las 5 ocasiones: Cumpleaños, Para Mamá, Arreglos, Box y Condolencias.                                                                   |
-| `productos`           | Los arreglos: nombre, SKU, descripción, precio, precio de oferta, categoría principal, ruta de la foto, `disponible` y `visible`.       |
-| `producto_categorias` | En qué ocasiones aparece cada arreglo (un arreglo puede servir para varias).                                                            |
-| `clientes`            | Clientes registrados, su contraseña cifrada (bcrypt) y si aceptaron la privacidad (Ley 29733) y las promociones (Ley 28493), con fecha. |
-| `zonas_entrega`       | Distritos de Lima y Callao con su costo de envío (**valores referenciales**).                                                           |
-| `pedidos`             | Cada pedido: número (PF-000001), cliente, datos de entrega, montos, método de pago, número de operación o últimos 4 dígitos y estado.   |
-| `detalle_pedido`      | Los productos de cada pedido con su cantidad y el precio al momento de comprar.                                                         |
-| `administradores`     | El personal que entra al panel (contraseña cifrada).                                                                                    |
-| `sessions`            | Tabla técnica: las sesiones abiertas (por eso el carrito no se pierde al recargar).                                                     |
+| Tabla                 | Qué guarda                                                                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `categorias`          | Las 5 ocasiones: Cumpleaños, Para Mamá, Arreglos, Box y Condolencias.                                                                                                                            |
+| `productos`           | Los arreglos: nombre, SKU, descripción, precio, precio de oferta, categoría principal, ruta de la foto, `stock`, `stock_minimo`, `disponible` (se calcula solo: `stock > 0`) y `visible`.        |
+| `producto_categorias` | En qué ocasiones aparece cada arreglo (un arreglo puede servir para varias).                                                                                                                     |
+| `clientes`            | Clientes registrados, su contraseña cifrada (bcrypt) y si aceptaron la privacidad (Ley 29733) y las promociones (Ley 28493), con fecha.                                                          |
+| `zonas_entrega`       | Distritos de Lima y Callao con su costo de envío (**valores referenciales**).                                                                                                                    |
+| `pedidos`             | Cada pedido: número (PF-000001), cliente, datos de entrega, montos, método de pago, número de operación o últimos 4 dígitos y estado.                                                            |
+| `detalle_pedido`      | Los productos de cada pedido con su cantidad y el precio al momento de comprar.                                                                                                                  |
+| `movimientos_stock`   | Kardex: cada entrada, venta, merma, ajuste o devolución, con la cantidad, el stock resultante, el pedido y quién lo registró.                                                                    |
+| `reclamaciones`       | Libro de Reclamaciones: número correlativo (RC-2026-000001), reclamo o queja, datos del consumidor y del bien, detalle, pedido, plazo de respuesta (15 días hábiles) y la respuesta del negocio. |
+| `administradores`     | El personal que entra al panel (contraseña cifrada).                                                                                                                                             |
+| `sessions`            | Tabla técnica: las sesiones abiertas (por eso el carrito no se pierde al recargar).                                                                                                              |
 
 ### Consultas útiles
 
@@ -116,6 +124,15 @@ FROM clientes;
 
 -- Productos ocultos desde el panel
 SELECT id, sku, nombre, visible FROM productos WHERE visible = 0;
+
+-- Productos con stock bajo o agotados
+SELECT sku, nombre, stock, stock_minimo FROM productos
+WHERE stock <= stock_minimo ORDER BY stock;
+
+-- Kardex de un producto
+SELECT m.created_at, m.tipo, m.cantidad, m.stock_resultante, m.motivo
+FROM movimientos_stock m JOIN productos p ON p.id = m.producto_id
+WHERE p.sku = 'PF-001' ORDER BY m.id;
 ```
 
 Más consultas en [`docs/consultas.sql`](docs/consultas.sql).
@@ -187,4 +204,7 @@ El archivo [`docs/diagrama-entidad-relacion.png`](docs/diagrama-entidad-relacion
 
 - Los **costos de envío** por distrito son de ejemplo (`es_referencial = 1`); se deben confirmar con el negocio.
 - El **QR de Yape** y el número real no se suben a GitHub (son datos personales): se configuran en `.env`; la imagen del QR se guarda a mano en `public/img/pagos/` (esa carpeta no se sube a GitHub).
+- **Correos (HU14 y HU15):** se envían la confirmación del pedido (al elegir el pago), la copia de cada hoja de reclamación y su respuesta. Un correo que falla no detiene la compra ni el reclamo: solo se anota el error en la terminal.
+- **Libro de Reclamaciones (HU15):** el plazo de 15 días hábiles cuenta de lunes a viernes y no descuenta feriados. La razón social y el RUC deben completarse en `.env` con los datos reales del negocio antes de publicar la página.
+- **Stock (HU12):** el stock se descuenta al registrar el pedido (en la misma transacción, así nunca se vende más de lo que hay). Si un pedido se marca como **Cancelado**, sus productos vuelven al stock y ya no se puede reabrir. Las entradas, mermas y ajustes se registran desde el botón "Stock" de cada producto. Al actualizar una base anterior, `npm run db:init` agrega las columnas y deja 10 unidades a cada producto disponible.
 - La pasarela de tarjetas es **simulada** para el prototipo; en producción se conectaría a una pasarela real (por ejemplo Niubiz, Izipay o Culqi).

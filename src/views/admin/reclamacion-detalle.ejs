@@ -1,0 +1,52 @@
+<%- include('partials/cabeza') %>
+<div class="admin-distribucion">
+  <%- include('partials/barra') %>
+  <main id="contenido" class="admin-contenido">
+    <div class="admin-cabecera">
+      <div>
+        <a class="enlace" href="/admin/reclamaciones">← Volver al Libro de Reclamaciones</a>
+        <h1 class="admin-titulo">Hoja <%= reclamacion.codigo %>
+          <span class="insignia <%= reclamacion.estado === 'Respondido' ? 'insignia--visible' : 'insignia--stock-bajo' %>"><%= reclamacion.estado === 'Respondido' ? 'Respondida' : 'Por responder' %></span>
+        </h1>
+        <p class="admin-subtitulo"><%= reclamacion.tipo %> registrado el <%= reclamacion.created_at.slice(0, 16) %> · Plazo de respuesta: <strong><%= reclamacion.fecha_limite %></strong></p>
+      </div>
+    </div>
+
+    <% if (vencida) { %>
+    <p class="alerta alerta--error" role="status">El plazo de respuesta ya venció. Responde esta hoja cuanto antes.</p>
+    <% } %>
+
+    <div class="admin-detalle">
+      <section class="admin-tarjeta admin-detalle__principal" aria-label="Contenido de la hoja">
+        <%- include('../partials/hoja-reclamacion', { reclamacion }) %>
+      </section>
+
+      <aside class="admin-detalle__lateral">
+        <section class="admin-tarjeta" aria-labelledby="titulo-respuesta">
+          <h2 id="titulo-respuesta">Respuesta</h2>
+          <% if (reclamacion.estado === 'Respondido') { %>
+          <p class="campo__ayuda">Respondida el <%= reclamacion.fecha_respuesta.slice(0, 16) %><%= reclamacion.respondido_por ? ' por ' + reclamacion.respondido_por : '' %> y enviada a <%= reclamacion.email %>.</p>
+          <% } else { %>
+          <form class="formulario" action="/admin/reclamaciones/<%= reclamacion.codigo %>/respuesta" method="post" novalidate data-validar>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="campo<%= errores.respuesta ? ' campo--error' : '' %>">
+              <label class="campo__etiqueta" for="respuesta">Observaciones y acciones adoptadas</label>
+              <textarea class="entrada entrada--area" id="respuesta" name="respuesta" rows="9" required minlength="20" maxlength="3000" aria-describedby="ayuda-respuesta error-respuesta"><%= valores.respuesta || '' %></textarea>
+              <p class="campo__ayuda" id="ayuda-respuesta">Se envía al correo del consumidor y no se puede modificar después.</p>
+              <p class="campo__error" id="error-respuesta" data-error-de="respuesta"><%= errores.respuesta || '' %></p>
+            </div>
+            <button class="boton boton--primario boton--bloque" type="submit" data-confirmar="¿Enviar esta respuesta al consumidor? Ya no se podrá cambiar.">Enviar respuesta</button>
+          </form>
+          <% } %>
+        </section>
+        <% if (reclamacion.pedido_codigo) { %>
+        <section class="admin-tarjeta">
+          <h2>Pedido relacionado</h2>
+          <a class="boton boton--contorno boton--bloque" href="/admin/pedidos/<%= reclamacion.pedido_codigo %>">Ver pedido <%= reclamacion.pedido_codigo %></a>
+        </section>
+        <% } %>
+      </aside>
+    </div>
+  </main>
+</div>
+<%- include('partials/cierre') %>

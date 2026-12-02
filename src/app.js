@@ -11,6 +11,7 @@ const tiendaRutas = require('./routes/tienda-rutas');
 const cuentaRutas = require('./routes/cuenta-rutas');
 const carritoRutas = require('./routes/carrito-rutas');
 const pedidoRutas = require('./routes/pedido-rutas');
+const reclamacionRutas = require('./routes/reclamacion-rutas');
 const { subidasAdmin, adminRutas } = require('./routes/admin-rutas');
 
 const app = express();
@@ -72,6 +73,7 @@ app.use(tiendaRutas);
 app.use(cuentaRutas);
 app.use(carritoRutas);
 app.use(pedidoRutas);
+app.use(reclamacionRutas);
 app.use(adminRutas);
 
 app.use(rutaNoEncontrada);

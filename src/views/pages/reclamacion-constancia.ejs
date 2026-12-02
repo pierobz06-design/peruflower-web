@@ -1,0 +1,32 @@
+<%- include('../partials/cabeza') %>
+<%- include('../partials/header') %>
+
+<main id="contenido" class="pagina-legal">
+  <article class="contenedor pagina-legal__contenido reclamaciones">
+    <div class="reclamaciones__cabecera">
+      <%- include('../partials/icono', { nombre: 'libro', clase: 'reclamaciones__icono' }) %>
+      <div>
+        <h1 class="pagina-legal__titulo">Hoja <%= reclamacion.codigo %></h1>
+        <p class="pagina-legal__actualizacion"><%= reclamacion.tipo %> registrado el <%= reclamacion.created_at.slice(0, 16) %></p>
+      </div>
+    </div>
+
+    <p class="alerta alerta--exito" role="status">
+      Registramos tu <%= reclamacion.tipo.toLowerCase() %>. Te enviamos una copia a <strong><%= reclamacion.email %></strong>
+      y te responderemos a más tardar el <strong><%= reclamacion.fecha_limite %></strong>.
+    </p>
+
+    <dl class="reclamaciones__proveedor">
+      <div><dt>Proveedor</dt><dd><%= negocio.razonSocial %></dd></div>
+      <div><dt>RUC</dt><dd><%= negocio.ruc || 'Por completar' %></dd></div>
+      <div><dt>Domicilio</dt><dd><%= negocio.direccion %></dd></div>
+    </dl>
+
+    <%- include('../partials/hoja-reclamacion', { reclamacion }) %>
+
+    <p class="reclamaciones__nota">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+    <p><a class="boton boton--contorno" href="/">Volver a la tienda</a></p>
+  </article>
+</main>
+
+<%- include('../partials/cierre') %>

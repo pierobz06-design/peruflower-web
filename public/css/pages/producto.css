@@ -76,6 +76,10 @@
   color: var(--color-error);
 }
 
+.disponibilidad__pocas {
+  color: #b45309;
+}
+
 .detalle-producto__descripcion {
   padding: 20px;
   border-radius: var(--radio-md);

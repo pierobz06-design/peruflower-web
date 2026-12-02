@@ -1,0 +1,128 @@
+/* Libro de Reclamaciones (HU15) */
+.reclamaciones {
+  display: grid;
+  gap: 20px;
+}
+
+.reclamaciones__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reclamaciones__icono {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 10px;
+  border-radius: var(--radio-md);
+  background: var(--color-rosa-50);
+  color: var(--color-primario);
+}
+
+.reclamaciones__proveedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-blanco);
+  font-size: var(--texto-sm);
+}
+
+.reclamaciones__proveedor dt,
+.hoja-reclamacion__datos dt {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reclamaciones__formulario {
+  gap: 22px;
+}
+
+.reclamaciones__seccion {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-blanco);
+}
+
+.reclamaciones__seccion legend {
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+.opciones-reclamo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.opcion-reclamo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--duracion-rapida),
+    background var(--duracion-rapida);
+}
+
+.opcion-reclamo:has(input:checked) {
+  border-color: var(--color-primario);
+  background: var(--color-rosa-50);
+}
+
+.opcion-reclamo input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-primario);
+}
+
+.opcion-reclamo__ayuda {
+  display: block;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.reclamaciones__nota {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  font-style: italic;
+}
+
+/* Hoja registrada (constancia y panel) */
+.hoja-reclamacion {
+  display: grid;
+  gap: 18px;
+}
+
+.hoja-reclamacion .hoja-reclamacion__titulo {
+  margin: 0 0 8px;
+  font-size: var(--texto-base);
+}
+
+.hoja-reclamacion__datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 20px;
+  font-size: var(--texto-sm);
+}
+
+.hoja-reclamacion__ancho {
+  grid-column: 1 / -1;
+}
+
+.hoja-reclamacion__texto {
+  white-space: pre-line;
+}

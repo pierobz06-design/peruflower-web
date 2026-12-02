@@ -73,18 +73,29 @@ function mostrarDetalle(req, res) {
   });
 }
 
-// HU10: cambio de estado (Pendiente, Pagado, Entregado).
+// HU10: cambio de estado (Pendiente, Pagado, Entregado o Cancelado).
 async function actualizarEstado(req, res) {
   const pedido = req.pedido;
+  const estado = req.body.estado;
   if (obtenerErrores(req)) {
     req.session.aviso = { tipo: 'error', texto: 'Elige un estado válido.' };
-  } else if (req.body.estado === pedido.estado) {
+  } else if (estado === pedido.estado) {
     req.session.aviso = { tipo: 'info', texto: `El pedido ya estaba ${pedido.estado}.` };
-  } else {
-    await cambiarEstadoPedido(pedido.codigo, req.body.estado);
+  } else if (pedido.estado === 'Cancelado') {
+    // Su stock ya se devolvió: para reabrirlo habría que registrar un pedido nuevo.
+    req.session.aviso = { tipo: 'error', texto: 'Un pedido cancelado ya no se puede reabrir.' };
+  } else if (await cambiarEstadoPedido(pedido, estado, req.session.adminId)) {
     req.session.aviso = {
       tipo: 'exito',
-      texto: `Pedido ${pedido.codigo}: ${pedido.estado} → ${req.body.estado}.`,
+      texto:
+        estado === 'Cancelado'
+          ? `Pedido ${pedido.codigo} cancelado. Sus productos volvieron al stock.`
+          : `Pedido ${pedido.codigo}: ${pedido.estado} → ${estado}.`,
+    };
+  } else {
+    req.session.aviso = {
+      tipo: 'error',
+      texto: `El pedido ${pedido.codigo} cambió mientras lo revisabas. Revisa su estado actual.`,
     };
   }
   res.redirect(`/admin/pedidos/${pedido.codigo}`);

@@ -1,7 +1,9 @@
 const { pool } = require('../config/database');
+const { descontarStockPedido } = require('./stock-modelo');
 
 /**
- * Guarda el pedido y su detalle en una sola transacción: o se guarda todo o no se guarda nada.
+ * Guarda el pedido, su detalle y el descuento de stock en una sola transacción:
+ * o se guarda todo o no se guarda nada (si un producto ya no alcanza, no queda ningún pedido a medias).
  * El número visible (PF-000001) se genera a partir del id autoincremental.
  */
 async function crearPedido(pedido, detalle) {
@@ -47,6 +49,7 @@ async function crearPedido(pedido, detalle) {
         ],
       );
     }
+    await descontarStockPedido(conexion, { id: pedidoId, codigo }, detalle);
     await conexion.commit();
     return { id: pedidoId, codigo };
   } catch (error) {
@@ -87,6 +90,38 @@ async function obtenerPedidoDeCliente(codigo, clienteId) {
 }
 
 /**
+ * HU13: historial de compras del cliente, del más reciente al más antiguo.
+ * Cada pedido trae sus productos (nombre, cantidad y foto) para mostrarlos en la lista.
+ */
+async function listarPedidosDeCliente(clienteId) {
+  const [pedidos] = await pool.execute(
+    `SELECT p.id, p.codigo, p.created_at, p.fecha_entrega, p.horario_entrega, p.total,
+            p.metodo_pago, p.estado, z.distrito
+     FROM pedidos p
+     JOIN zonas_entrega z ON z.id = p.zona_entrega_id
+     WHERE p.cliente_id = ?
+     ORDER BY p.created_at DESC, p.id DESC`,
+    [clienteId],
+  );
+  if (pedidos.length === 0) {
+    return [];
+  }
+  const marcadores = pedidos.map(() => '?').join(', ');
+  const [lineas] = await pool.execute(
+    `SELECT d.pedido_id, d.nombre_producto, d.cantidad, pr.imagen, pr.slug, pr.visible
+     FROM detalle_pedido d
+     JOIN productos pr ON pr.id = d.producto_id
+     WHERE d.pedido_id IN (${marcadores})
+     ORDER BY d.id`,
+    pedidos.map((pedido) => pedido.id),
+  );
+  return pedidos.map((pedido) => ({
+    ...pedido,
+    productos: lineas.filter((linea) => linea.pedido_id === pedido.id),
+  }));
+}
+
+/**
  * Registra el método de pago elegido (HU11). Solo actúa si el pedido sigue "Pendiente",
  * así un pedido ya pagado no puede volver a cambiar.
  */
@@ -103,4 +138,4 @@ async function registrarPago(
   return resultado.affectedRows === 1;
 }
 
-module.exports = { crearPedido, obtenerPedidoDeCliente, registrarPago };
+module.exports = { crearPedido, obtenerPedidoDeCliente, listarPedidosDeCliente, registrarPago };

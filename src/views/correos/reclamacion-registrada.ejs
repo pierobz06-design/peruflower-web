@@ -1,0 +1,7 @@
+<%# HU15: copia de la Hoja de Reclamación para el consumidor. Parámetro: reclamacion %>
+<%- include('partials/inicio') %>
+<p style="margin:0 0 12px;font-size:20px;font-weight:700;">Registramos tu <%= reclamacion.tipo.toLowerCase() %>, <%= reclamacion.consumidor_nombres %></p>
+<p style="margin:0 0 16px;">Esta es la copia de tu Hoja de Reclamación del Libro de Reclamaciones virtual de <%= negocio.nombre %>. Te responderemos a este correo a más tardar el <strong><%= reclamacion.fecha_limite %></strong> (15 días hábiles).</p>
+<%- include('partials/hoja-reclamacion', { reclamacion }) %>
+<p style="margin:20px 0 0;font-size:12px;color:#6b7280;font-style:italic;">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+<%- include('partials/fin') %>

@@ -1,6 +1,7 @@
-<%# Inicio de las páginas del panel de administración. Parámetro: titulo %>
+<%# Inicio de las páginas del panel de administración. Parámetros: titulo, estilos (opcional, archivos de css/pages) %>
 <% const hojas = ['base/variables', 'base/reset', 'base/tipografia', 'base/utilidades', 'base/animaciones',
-  'components/botones', 'components/formularios', 'components/avisos', 'pages/admin']; %>
+  'components/botones', 'components/formularios', 'components/avisos', 'pages/admin',
+  ...(typeof estilos !== 'undefined' ? estilos.map((nombre) => `pages/${nombre}`) : [])]; %>
 <!doctype html>
 <html lang="es-PE">
   <head>

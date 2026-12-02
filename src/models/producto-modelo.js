@@ -5,7 +5,7 @@ const { formatearPrecio } = require('../utils/formato');
 const PRECIO_FINAL = 'COALESCE(p.precio_oferta, p.precio)';
 
 const COLUMNAS_TARJETA = `p.id, p.sku, p.nombre, p.slug, p.precio, p.precio_oferta, p.imagen,
-  p.disponible, ${PRECIO_FINAL} AS precio_final`;
+  p.stock, p.disponible, ${PRECIO_FINAL} AS precio_final`;
 
 function rutaMiniatura(imagen) {
   return imagen.replace('/img/productos/', '/img/productos/miniaturas/');
@@ -27,6 +27,7 @@ function aProducto(fila) {
     tieneOferta,
     imagen: fila.imagen,
     miniatura: rutaMiniatura(fila.imagen),
+    stock: fila.stock,
     disponible: Boolean(fila.disponible),
   };
 }
@@ -129,7 +130,7 @@ async function listarPorOcasion(slugOcasion, { limite = 8, excluirId = 0 } = {})
   return filas.map(aProducto);
 }
 
-/** Datos actuales (precio y disponibilidad) de los productos del carrito. Nunca se confía en el precio del navegador. */
+/** Datos actuales (precio y stock) de los productos del carrito. Nunca se confía en el precio del navegador. */
 async function listarParaCarrito(ids) {
   if (ids.length === 0) {
     return [];

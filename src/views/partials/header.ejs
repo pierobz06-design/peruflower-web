@@ -26,6 +26,7 @@
             <strong>¡Hola, <%= clienteActual.nombre %>!</strong>
             <span>Tu sesión está iniciada</span>
           </div>
+          <a class="cuenta__enlace" href="/mis-pedidos">Mis pedidos</a>
           <a class="cuenta__enlace" href="/carrito">Ver mi carrito</a>
           <form action="/salir" method="post">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">

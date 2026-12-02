@@ -28,7 +28,7 @@ function actualizarContador(cantidad) {
 function crearItem(item) {
   const elemento = plantillaItem.content.firstElementChild.cloneNode(true);
   elemento.dataset.productoId = item.productoId;
-  elemento.classList.toggle('item-carrito--agotado', !item.disponible);
+  elemento.classList.toggle('item-carrito--agotado', item.aviso !== '');
   elemento.querySelectorAll('[data-campo]').forEach((campo) => {
     campo.textContent = item[campo.dataset.campo];
   });
@@ -40,7 +40,7 @@ function crearItem(item) {
   const cantidad = elemento.querySelector('[data-campo-cantidad]');
   cantidad.value = item.cantidad;
   cantidad.max = item.cantidadMaxima;
-  elemento.querySelector('[data-campo-agotado]').hidden = item.disponible;
+  elemento.querySelector('[data-campo="aviso"]').hidden = item.aviso === '';
   return elemento;
 }
 
@@ -48,11 +48,7 @@ function crearItem(item) {
 function pintarCarrito(carrito) {
   const vacio = carrito.items.length === 0;
   document.querySelectorAll('[data-carrito-lista]').forEach((lista) => {
-    lista.replaceChildren(
-      ...carrito.items.map((item) =>
-        crearItem({ ...item, cantidadMaxima: carrito.cantidadMaxima }),
-      ),
-    );
+    lista.replaceChildren(...carrito.items.map(crearItem));
   });
   document.querySelectorAll('[data-carrito-vacio]').forEach((elemento) => {
     elemento.hidden = !vacio;
@@ -69,7 +65,7 @@ function pintarCarrito(carrito) {
   document.querySelectorAll('[data-carrito-alerta-agotado]').forEach((elemento) => {
     elemento.hidden = !carrito.hayNoDisponibles;
   });
-  // No se puede continuar si hay productos agotados.
+  // No se puede continuar si hay productos agotados o sin stock suficiente.
   document.querySelectorAll('[data-ir-a-pagar]').forEach((boton) => {
     boton.classList.toggle('esta-deshabilitado', carrito.hayNoDisponibles);
     boton.setAttribute('aria-disabled', String(carrito.hayNoDisponibles));
@@ -179,12 +175,15 @@ function iniciarAccionesItems() {
     );
     cambiarCantidad(entrada.closest('[data-item-carrito]'), 'cambiar', valor);
   });
-  // Evita continuar al pago si el carrito tiene productos agotados.
+  // Evita continuar al pago si el carrito tiene productos agotados o sin stock suficiente.
   document.addEventListener('click', (evento) => {
     const enlace = evento.target.closest('[data-ir-a-pagar].esta-deshabilitado');
     if (enlace) {
       evento.preventDefault();
-      mostrarAviso('Quita los arreglos que ya no están disponibles para continuar.', 'error');
+      mostrarAviso(
+        'Revisa los arreglos marcados: se agotaron o no alcanzan para la cantidad elegida.',
+        'error',
+      );
     }
   });
 }

@@ -49,6 +49,9 @@
       <aside class="admin-detalle__lateral">
         <section class="admin-tarjeta" aria-labelledby="titulo-estado">
           <h2 id="titulo-estado">Cambiar estado</h2>
+          <% if (pedido.estado === 'Cancelado') { %>
+          <p class="campo__ayuda">Este pedido está cancelado y sus productos ya volvieron al stock. No se puede reabrir.</p>
+          <% } else { %>
           <form class="formulario" action="/admin/pedidos/<%= pedido.codigo %>/estado" method="post">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <fieldset class="opciones-estado">
@@ -60,8 +63,10 @@
               </label>
               <% } %>
             </fieldset>
+            <p class="campo__ayuda">Al cancelar, los productos del pedido vuelven al stock.</p>
             <button class="boton boton--primario boton--bloque" type="submit">Guardar estado</button>
           </form>
+          <% } %>
         </section>
 
         <section class="admin-tarjeta" aria-labelledby="titulo-pago">

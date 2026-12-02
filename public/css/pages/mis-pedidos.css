@@ -1,0 +1,87 @@
+/* Historial de compras del cliente (HU13) */
+.mis-pedidos {
+  display: grid;
+  gap: 18px;
+}
+
+.mis-pedidos__resumen {
+  margin-bottom: 16px;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.mis-pedidos__vacio {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.pedido-historial {
+  display: grid;
+  gap: 16px;
+}
+
+.pedido-historial__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pedido-historial__codigo {
+  font-size: var(--texto-lg);
+}
+
+.pedido-historial__fecha {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.pedido-historial__productos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.pedido-historial__productos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--texto-sm);
+}
+
+.pedido-historial__productos img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.pedido-historial__cantidad {
+  color: var(--color-texto-suave);
+  white-space: nowrap;
+}
+
+.pedido-historial__datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-borde);
+  font-size: var(--texto-sm);
+}
+
+.pedido-historial__datos dt {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pedido-historial__acciones {
+  display: flex;
+  justify-content: flex-end;
+}
