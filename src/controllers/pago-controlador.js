@@ -3,7 +3,6 @@ const {
   pagarConYape,
   continuarPorWhatsapp,
 } = require('../services/pago-servicio');
-const { TARJETAS_DE_PRUEBA } = require('../services/pasarela-simulada');
 const { obtenerErrores } = require('../middlewares/validacion');
 const { crearEnlaceWhatsapp, mensajePedido } = require('../utils/whatsapp');
 const negocio = require('../config/negocio');
@@ -18,7 +17,6 @@ function renderizarPago(req, res, opciones = {}) {
     estilos: ['pedido', 'pago'],
     scripts: ['formularios', 'pago'],
     pedido: req.pedido,
-    tarjetasDePrueba: TARJETAS_DE_PRUEBA,
     metodoActivo,
     errores,
     error,

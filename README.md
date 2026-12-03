@@ -163,6 +163,10 @@ El archivo [`docs/diagrama-entidad-relacion.png`](docs/diagrama-entidad-relacion
 | `5555 5555 5555 4444` | Aprobada (Mastercard) |
 | `4000 0000 0000 0002` | Rechazada             |
 
+**Yape de prueba** (simulado): cualquier celular de 9 dígitos que empiece con 9. El código de aprobación `000000` se rechaza por vencido, `111111` por falta de saldo y cualquier otro código de 6 dígitos se aprueba.
+
+La página de pago no muestra estos datos de prueba para que se vea como una tienda real.
+
 ---
 
 ## 4. Estructura del proyecto

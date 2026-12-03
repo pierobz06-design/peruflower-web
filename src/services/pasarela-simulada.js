@@ -1,5 +1,5 @@
 /**
- * Pasarela de pago SIMULADA (modo de pruebas). No se conecta a ningún banco ni cobra dinero.
+ * Pasarela de pago SIMULADA. No se conecta a ningún banco ni cobra dinero.
  * Imita la respuesta de una pasarela real para demostrar el flujo de HU11.
  * Nunca guarda ni registra el número de tarjeta: solo devuelve los últimos 4 dígitos.
  */
@@ -11,12 +11,6 @@ const TARJETAS_RECHAZADAS = new Map([
   ['4000000000000002', 'Tu banco rechazó el pago. Prueba con otra tarjeta o elige otro método.'],
   ['4000000000009995', 'La tarjeta no tiene fondos suficientes. Prueba con otra tarjeta.'],
 ]);
-
-const TARJETAS_DE_PRUEBA = [
-  { numero: '4111 1111 1111 1111', marca: 'Visa', resultado: 'Aprobada' },
-  { numero: '5555 5555 5555 4444', marca: 'Mastercard', resultado: 'Aprobada' },
-  { numero: '4000 0000 0000 0002', marca: 'Visa', resultado: 'Rechazada' },
-];
 
 // Yape con código de aprobación: el cliente genera en su app un código de 6 dígitos que vence a los
 // pocos minutos. Mientras no se contrate el servicio con una pasarela, la respuesta se simula aquí.
@@ -64,4 +58,4 @@ async function procesarPagoYape({ celular, codigoAprobacion, monto }) {
   };
 }
 
-module.exports = { procesarPagoTarjeta, procesarPagoYape, TARJETAS_DE_PRUEBA };
+module.exports = { procesarPagoTarjeta, procesarPagoYape };

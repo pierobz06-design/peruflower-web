@@ -35,11 +35,11 @@
         </div>
         <p class="metodos__ayuda">Selecciona una opción para continuar.</p>
 
-        <%# 1. Tarjeta: pasarela simulada en modo de pruebas %>
+        <%# 1. Tarjeta %>
         <div class="metodo-panel metodo-panel--tarjeta">
-          <p class="aviso-pruebas" role="note">
+          <p class="aviso-seguro" role="note">
             <%- include('../partials/icono', { nombre: 'candado' }) %>
-            <span><strong>Pasarela en modo de pruebas.</strong> No se realiza ningún cobro real. No guardamos tu tarjeta: solo sus últimos 4 dígitos.</span>
+            <span><strong>Pago seguro.</strong> No guardamos los datos de tu tarjeta: solo sus últimos 4 dígitos.</span>
           </p>
           <form class="formulario" action="/pedido/<%= pedido.codigo %>/pago/tarjeta" method="post" novalidate data-validar data-form-tarjeta data-form-procesar autocomplete="on">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -62,19 +62,6 @@
               <span class="boton__texto">Pagar <%= pedido.totalTexto %></span>
             </button>
           </form>
-          <details class="tarjetas-prueba">
-            <summary>Ver tarjetas de prueba</summary>
-            <table>
-              <caption class="oculto-visual">Tarjetas de prueba de la pasarela simulada</caption>
-              <thead><tr><th scope="col">Número</th><th scope="col">Marca</th><th scope="col">Resultado</th></tr></thead>
-              <tbody>
-                <% for (const tarjeta of tarjetasDePrueba) { %>
-                <tr><td><code><%= tarjeta.numero %></code></td><td><%= tarjeta.marca %></td><td class="<%= tarjeta.resultado === 'Aprobada' ? 'texto-exito' : 'texto-error' %>"><%= tarjeta.resultado %></td></tr>
-                <% } %>
-              </tbody>
-            </table>
-            <p>Usa cualquier nombre, una fecha futura (por ejemplo 12/30) y CVV 123.</p>
-          </details>
         </div>
 
         <%# 2. Yape con código de aprobación %>
