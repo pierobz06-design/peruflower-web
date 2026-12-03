@@ -19,7 +19,7 @@ Tecnologías: HTML, CSS y JavaScript · Node.js + Express · MySQL 8.4 · EJS.
 | HU08 | Formulario de entrega con validaciones                                                    | `/pedido/entrega`                                          |
 | HU09 | Costo de envío automático según el distrito                                               | `/pedido/entrega`                                          |
 | HU10 | Panel: pedidos con filtros, detalle y cambio de estado                                    | `/admin/pedidos`                                           |
-| HU11 | Pago con tarjeta (simulado), Yape/Plin o WhatsApp                                         | `/pedido/PF-000001/pago` y su confirmación                 |
+| HU11 | Pago con tarjeta (simulado), Yape con código de aprobación (simulado) o WhatsApp          | `/pedido/PF-000001/pago` y su confirmación                 |
 | HU12 | Control de stock: descuento por venta, entradas, mermas, ajustes y devolución al cancelar | `/admin/productos` (botón "Stock")                         |
 | HU13 | Historial de compras del cliente con estado y detalle de cada pedido                      | `/mis-pedidos` (menú de la cuenta)                         |
 | HU14 | Correo de confirmación del pedido al elegir el método de pago                             | Carpeta `correos/` (o la bandeja del cliente si hay SMTP)  |
@@ -43,7 +43,7 @@ Tecnologías: HTML, CSS y JavaScript · Node.js + Express · MySQL 8.4 · EJS.
 3. **Crea el archivo `.env`**: copia `.env.example`, cámbiale el nombre a `.env` y completa:
    - `DB_PASSWORD`: la contraseña del usuario `root` de MySQL.
    - `SESSION_SECRET`: una frase larga y aleatoria (mínimo 32 caracteres).
-   - `WHATSAPP_NUMERO`, `YAPE_PLIN_NUMERO` y `YAPE_PLIN_TITULAR`: los datos del negocio.
+   - `WHATSAPP_NUMERO`: el número de la recepcionista.
    - `NEGOCIO_RAZON_SOCIAL` y `NEGOCIO_RUC`: aparecen en el Libro de Reclamaciones.
    - `SMTP_*` y `CORREO_REMITENTE` (opcional): el servidor de correo. Si `SMTP_HOST` queda vacío, los correos no se envían: se guardan en la carpeta `correos/` (un `.html` para verlo en el navegador y un `.eml` para abrirlo con Outlook).
 4. **Crea la base de datos** con sus tablas, los 37 productos, las zonas de entrega y el administrador de prueba:
@@ -203,7 +203,7 @@ El archivo [`docs/diagrama-entidad-relacion.png`](docs/diagrama-entidad-relacion
 ## 6. Notas
 
 - Los **costos de envío** por distrito son de ejemplo (`es_referencial = 1`); se deben confirmar con el negocio.
-- El **QR de Yape** y el número real no se suben a GitHub (son datos personales): se configuran en `.env`; la imagen del QR se guarda a mano en `public/img/pagos/` (esa carpeta no se sube a GitHub).
+- **Yape con código de aprobación:** el cliente escribe su celular y el código de 6 dígitos que genera en su app (menú "Código de aprobación"). En el prototipo es **simulado**, igual que la tarjeta; en producción requiere contratar el servicio con una pasarela que lo ofrezca (Niubiz, Izipay o Culqi) usando el RUC del negocio.
 - **Correos (HU14 y HU15):** se envían la confirmación del pedido (al elegir el pago), la copia de cada hoja de reclamación y su respuesta. Un correo que falla no detiene la compra ni el reclamo: solo se anota el error en la terminal.
 - **Libro de Reclamaciones (HU15):** el plazo de 15 días hábiles cuenta de lunes a viernes y no descuenta feriados. La razón social y el RUC deben completarse en `.env` con los datos reales del negocio antes de publicar la página.
 - **Stock (HU12):** el stock se descuenta al registrar el pedido (en la misma transacción, así nunca se vende más de lo que hay). Si un pedido se marca como **Cancelado**, sus productos vuelven al stock y ya no se puede reabrir. Las entradas, mermas y ajustes se registran desde el botón "Stock" de cada producto. Al actualizar una base anterior, `npm run db:init` agrega las columnas y deja 10 unidades a cada producto disponible.

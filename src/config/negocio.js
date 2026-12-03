@@ -9,11 +9,6 @@ const negocio = {
   direccion: 'Calle José Olaya 153, Salamanca de Monterrico, Ate, Lima',
   coberturaEntrega: 'Delivery los 7 días de la semana a todo Lima y Callao',
   whatsappNumero: config.negocio.whatsappNumero,
-  yapePlin: {
-    numero: config.negocio.yapePlinNumero,
-    titular: config.negocio.yapePlinTitular,
-    qr: config.negocio.yapePlinQr,
-  },
   redes: [
     {
       nombre: 'Instagram',

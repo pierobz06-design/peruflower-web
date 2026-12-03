@@ -63,15 +63,19 @@ function iniciarFormularioTarjeta() {
       cvv.value && cvv.value.length !== esperado ? `El CVV debe tener ${esperado} dígitos.` : '',
     );
   });
+}
 
-  // Indicador de carga mientras la pasarela simulada responde.
-  formulario.addEventListener('submit', (evento) => {
-    if (evento.defaultPrevented) {
-      return;
-    }
-    const boton = formulario.querySelector('.boton--procesar');
-    boton.classList.add('esta-procesando');
-    boton.querySelector('.boton__texto').textContent = boton.dataset.textoProcesando;
+/** Indicador de carga mientras la pasarela simulada responde (tarjeta y Yape). */
+function iniciarIndicadorProcesando() {
+  document.querySelectorAll('[data-form-procesar]').forEach((formulario) => {
+    formulario.addEventListener('submit', (evento) => {
+      if (evento.defaultPrevented) {
+        return;
+      }
+      const boton = formulario.querySelector('.boton--procesar');
+      boton.classList.add('esta-procesando');
+      boton.querySelector('.boton__texto').textContent = boton.dataset.textoProcesando;
+    });
   });
 }
 
@@ -102,19 +106,6 @@ function iniciarWhatsapp() {
   });
 }
 
-function iniciarCopiar() {
-  document.querySelectorAll('[data-copiar]').forEach((boton) => {
-    boton.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(boton.dataset.copiar);
-        mostrarAviso('Número copiado. Pégalo en tu app de Yape o Plin.');
-      } catch {
-        mostrarAviso('No pudimos copiar el número. Escríbelo manualmente.', 'error');
-      }
-    });
-  });
-}
-
 iniciarFormularioTarjeta();
 iniciarWhatsapp();
-iniciarCopiar();
+iniciarIndicadorProcesando();

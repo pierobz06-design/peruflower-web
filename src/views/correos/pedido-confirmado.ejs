@@ -3,7 +3,9 @@
   const pagado = pedido.estado === 'Pagado';
   const mensajes = {
     tarjeta: `Tu pago con la tarjeta terminada en ${pedido.tarjeta_ultimos4} fue aprobado. Ya estamos preparando tus flores.`,
-    yape: `Recibimos tu número de operación de Yape (${pedido.codigo_operacion}). Te avisaremos apenas confirmemos el pago.`,
+    yape: pedido.estado === 'Pagado'
+      ? `Pago aprobado con Yape (operación ${pedido.codigo_operacion}). Ya estamos preparando tus flores.`
+      : `Recibimos tu número de operación de Yape (${pedido.codigo_operacion}). Te avisaremos apenas confirmemos el pago.`,
     plin: `Recibimos tu número de operación de Plin (${pedido.codigo_operacion}). Te avisaremos apenas confirmemos el pago.`,
     whatsapp: 'Coordinaremos el pago contigo por WhatsApp. Si aún no nos enviaste el mensaje, puedes hacerlo desde el enlace de abajo.',
   };

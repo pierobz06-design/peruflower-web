@@ -1,14 +1,14 @@
 /**
  * Pagos del pedido (HU11):
  * 1. Tarjeta: pasarela simulada; si se aprueba, el pedido pasa a "Pagado" (solo se guardan los últimos 4 dígitos).
- * 2. Yape o Plin: se guarda el número de operación y el pedido queda "Pendiente" hasta que el personal lo confirme.
+ * 2. Yape con código de aprobación: pasarela simulada; si se aprueba, el pedido pasa a "Pagado".
  * 3. WhatsApp: el pedido queda "Pendiente" y se arma el mensaje para la recepcionista.
  * En los tres casos se envía al cliente el correo de confirmación del pedido (HU14).
  */
 const { registrarPago, obtenerPedidoDeCliente } = require('../models/pedido-modelo');
 const { formatearPedido } = require('../utils/formato-pedido');
 const { enviarEnSegundoPlano } = require('./correo-servicio');
-const { procesarPagoTarjeta } = require('./pasarela-simulada');
+const { procesarPagoTarjeta, procesarPagoYape } = require('./pasarela-simulada');
 const { crearEnlaceWhatsapp, mensajePedido } = require('../utils/whatsapp');
 const { crearErrorVisible } = require('../utils/errores');
 const negocio = require('../config/negocio');
@@ -57,9 +57,21 @@ async function pagarConTarjeta(pedido, { numeroTarjeta }) {
   return resultado;
 }
 
-async function registrarPagoBilletera(pedido, { billetera, codigoOperacion }) {
+async function pagarConYape(pedido, { celularYape, codigoAprobacion }) {
   exigirPendiente(pedido);
-  await guardarPago(pedido, { metodo: billetera, codigoOperacion, estado: 'Pendiente' });
+  const resultado = await procesarPagoYape({
+    celular: celularYape,
+    codigoAprobacion,
+    monto: pedido.total,
+  });
+  if (resultado.aprobado) {
+    await guardarPago(pedido, {
+      metodo: 'yape',
+      codigoOperacion: resultado.codigoOperacion,
+      estado: 'Pagado',
+    });
+  }
+  return resultado;
 }
 
 async function continuarPorWhatsapp(pedido) {
@@ -68,4 +80,4 @@ async function continuarPorWhatsapp(pedido) {
   return crearEnlaceWhatsapp(negocio.whatsappNumero, mensajePedido(pedido));
 }
 
-module.exports = { pagarConTarjeta, registrarPagoBilletera, continuarPorWhatsapp };
+module.exports = { pagarConTarjeta, pagarConYape, continuarPorWhatsapp };

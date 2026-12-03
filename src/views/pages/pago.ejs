@@ -25,7 +25,7 @@
           <label class="metodo">
             <input class="metodo__entrada" type="radio" name="metodo" value="billetera" id="metodo-billetera" <%= metodoActivo === 'billetera' ? 'checked' : '' %>>
             <span class="metodo__icono metodo__icono--billetera">S/</span>
-            <span class="metodo__texto"><strong>Yape o Plin</strong><span>Con número de operación</span></span>
+            <span class="metodo__texto"><strong>Yape</strong><span>Con código de aprobación</span></span>
           </label>
           <label class="metodo">
             <input class="metodo__entrada" type="radio" name="metodo" value="whatsapp" id="metodo-whatsapp" <%= metodoActivo === 'whatsapp' ? 'checked' : '' %>>
@@ -41,7 +41,7 @@
             <%- include('../partials/icono', { nombre: 'candado' }) %>
             <span><strong>Pasarela en modo de pruebas.</strong> No se realiza ningún cobro real. No guardamos tu tarjeta: solo sus últimos 4 dígitos.</span>
           </p>
-          <form class="formulario" action="/pedido/<%= pedido.codigo %>/pago/tarjeta" method="post" novalidate data-validar data-form-tarjeta autocomplete="on">
+          <form class="formulario" action="/pedido/<%= pedido.codigo %>/pago/tarjeta" method="post" novalidate data-validar data-form-tarjeta data-form-procesar autocomplete="on">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <div class="campo-tarjeta">
               <%- include('../partials/campo-texto', { id: 'numeroTarjeta', nombre: 'numeroTarjeta', etiqueta: 'Número de tarjeta', tipo: 'text', valor: '', error: errores.numeroTarjeta,
@@ -77,45 +77,29 @@
           </details>
         </div>
 
-        <%# 2. Yape o Plin %>
+        <%# 2. Yape con código de aprobación %>
         <div class="metodo-panel metodo-panel--billetera">
-          <ol class="pasos-billetera">
-            <li>
-              <span class="pasos-billetera__numero">1</span>
-              <div>
-                <p>Paga <strong><%= pedido.totalTexto %></strong> por Yape o Plin al número:</p>
-                <p class="numero-billetera">
-                  <strong data-numero-billetera><%= yapePlin.numero %></strong>
-                  <button class="boton-copiar" type="button" data-copiar="<%= yapePlin.numero %>">Copiar</button>
-                </p>
-                <p class="pasos-billetera__titular">A nombre de: <%= yapePlin.titular %></p>
-                <% if (yapePlin.qr) { %>
-                <figure class="qr-billetera">
-                  <img src="<%= yapePlin.qr %>" alt="Código QR de Yape de Perú Flowers" width="220" height="259" loading="lazy">
-                  <figcaption>Escanea el código desde tu app</figcaption>
-                </figure>
-                <% } %>
+          <section class="opcion-billetera" aria-labelledby="titulo-yape-celular">
+            <h3 class="opcion-billetera__titulo" id="titulo-yape-celular">Paga con tu celular de Yape</h3>
+            <ol class="pasos-codigo">
+              <li>Abre tu app de Yape y entra a <strong>Código de aprobación</strong> (en el menú).</li>
+              <li>Escribe aquí tu celular y el código de 6 dígitos que aparece.</li>
+            </ol>
+            <form class="formulario" action="/pedido/<%= pedido.codigo %>/pago/yape" method="post" novalidate data-validar data-form-procesar>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="formulario__fila">
+                <%- include('../partials/campo-texto', { id: 'celularYape', nombre: 'celularYape', etiqueta: 'Celular afiliado a Yape', tipo: 'tel', valor: v('celularYape'), error: errores.celularYape,
+                      atributos: 'required inputmode="numeric" minlength="9" maxlength="9" autocomplete="tel-national" pattern="9[0-9]{8}" data-solo-digitos data-mensaje-patron="Escribe 9 dígitos, empezando con 9."' }) %>
+                <%- include('../partials/campo-texto', { id: 'codigoAprobacion', nombre: 'codigoAprobacion', etiqueta: 'Código de aprobación', valor: '', error: errores.codigoAprobacion,
+                      atributos: 'required inputmode="numeric" minlength="6" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" data-solo-digitos data-mensaje-patron="El código tiene 6 dígitos."' }) %>
               </div>
-            </li>
-            <li>
-              <span class="pasos-billetera__numero">2</span>
-              <div>
-                <p>Escribe el número de operación que aparece en tu constancia.</p>
-                <form class="formulario" action="/pedido/<%= pedido.codigo %>/pago/billetera" method="post" novalidate data-validar>
-                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                  <fieldset class="chips chips--billetera">
-                    <legend class="oculto-visual">Aplicación usada</legend>
-                    <label class="chip-radio"><input type="radio" name="billetera" value="yape" required <%= v('billetera') !== 'plin' ? 'checked' : '' %>> <span>Yape</span></label>
-                    <label class="chip-radio"><input type="radio" name="billetera" value="plin" <%= v('billetera') === 'plin' ? 'checked' : '' %>> <span>Plin</span></label>
-                  </fieldset>
-                  <%- include('../partials/campo-texto', { id: 'codigoOperacion', nombre: 'codigoOperacion', etiqueta: 'Número de operación', valor: v('codigoOperacion'), error: errores.codigoOperacion,
-                        atributos: 'required inputmode="numeric" minlength="6" maxlength="12" pattern="[0-9]{6,12}" data-solo-digitos data-mensaje-patron="Escribe entre 6 y 12 dígitos."' }) %>
-                  <button class="boton boton--primario boton--bloque" type="submit">Enviar número de operación</button>
-                </form>
-              </div>
-            </li>
-          </ol>
-          <p class="alerta alerta--aviso">Tu pedido quedará <strong>Pendiente</strong> hasta que nuestro personal confirme el pago.</p>
+              <button class="boton boton--yape boton--bloque boton--procesar" type="submit" data-texto-procesando="Confirmando con Yape…">
+                <span class="boton__giro" aria-hidden="true"></span>
+                <span class="boton__texto">Pagar <%= pedido.totalTexto %> con Yape</span>
+              </button>
+            </form>
+          </section>
+
         </div>
 
         <%# 3. Continuar por WhatsApp %>

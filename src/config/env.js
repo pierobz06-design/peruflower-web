@@ -38,10 +38,6 @@ const config = {
   },
   negocio: {
     whatsappNumero: leerVariable('WHATSAPP_NUMERO'),
-    yapePlinNumero: leerVariable('YAPE_PLIN_NUMERO', ''),
-    yapePlinTitular: leerVariable('YAPE_PLIN_TITULAR', 'Perú Flowers'),
-    // Ruta pública opcional de la imagen del QR, por ejemplo /img/pagos/qr-yape.png
-    yapePlinQr: leerVariable('YAPE_PLIN_QR', ''),
     // Datos del proveedor que exige la Hoja de Reclamación (Libro de Reclamaciones).
     razonSocial: leerVariable('NEGOCIO_RAZON_SOCIAL', 'Perú Flowers'),
     ruc: leerVariable('NEGOCIO_RUC', ''),

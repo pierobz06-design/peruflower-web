@@ -29,13 +29,16 @@ const reglasTarjeta = [
     .withMessage('Escribe el código de seguridad (CVV) de tu tarjeta.'),
 ];
 
-// HU11 - Yape o Plin: número de operación para que el personal confirme el pago.
-const reglasBilletera = [
-  body('billetera').isIn(['yape', 'plin']).withMessage('Elige Yape o Plin.'),
-  body('codigoOperacion')
+// HU11 - Yape con código de aprobación (celular + código de 6 dígitos de la app).
+const reglasYape = [
+  body('celularYape')
     .customSanitizer((valor) => String(valor || '').replace(/\s/g, ''))
-    .matches(/^\d{6,12}$/)
-    .withMessage('Escribe el número de operación (entre 6 y 12 dígitos).'),
+    .matches(/^9\d{8}$/)
+    .withMessage('Escribe el celular afiliado a Yape (9 dígitos, empieza con 9).'),
+  body('codigoAprobacion')
+    .customSanitizer((valor) => String(valor || '').replace(/\s/g, ''))
+    .matches(/^\d{6}$/)
+    .withMessage('Escribe el código de aprobación de 6 dígitos que muestra tu app de Yape.'),
 ];
 
-module.exports = { reglasTarjeta, reglasBilletera };
+module.exports = { reglasTarjeta, reglasYape };

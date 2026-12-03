@@ -1,6 +1,6 @@
 const {
   pagarConTarjeta,
-  registrarPagoBilletera,
+  pagarConYape,
   continuarPorWhatsapp,
 } = require('../services/pago-servicio');
 const { TARJETAS_DE_PRUEBA } = require('../services/pasarela-simulada');
@@ -18,7 +18,6 @@ function renderizarPago(req, res, opciones = {}) {
     estilos: ['pedido', 'pago'],
     scripts: ['formularios', 'pago'],
     pedido: req.pedido,
-    yapePlin: negocio.yapePlin,
     tarjetasDePrueba: TARJETAS_DE_PRUEBA,
     metodoActivo,
     errores,
@@ -74,23 +73,29 @@ async function pagarTarjeta(req, res) {
   res.redirect(rutaConfirmacion(req.pedido));
 }
 
-async function pagarBilletera(req, res) {
+// Yape con código de aprobación: el código nunca se devuelve al formulario.
+async function pagarYape(req, res) {
   if (redirigirSiNoPendiente(req, res)) {
     return;
   }
+  const valores = { celularYape: req.body.celularYape };
   const errores = obtenerErrores(req);
   if (errores) {
+    return renderizarPago(req, res, { metodoActivo: 'billetera', errores, valores, estado: 422 });
+  }
+
+  const resultado = await pagarConYape(req.pedido, req.body);
+  if (!resultado.aprobado) {
     return renderizarPago(req, res, {
       metodoActivo: 'billetera',
-      errores,
-      valores: req.body,
-      estado: 422,
+      error: `Pago rechazado: ${resultado.mensaje}`,
+      valores,
+      estado: 402,
     });
   }
-  await registrarPagoBilletera(req.pedido, req.body);
   req.session.aviso = {
     tipo: 'exito',
-    texto: 'Recibimos tu número de operación. Te avisaremos cuando confirmemos el pago.',
+    texto: `¡Pago aprobado con Yape! Operación ${resultado.codigoOperacion}.`,
   };
   res.redirect(rutaConfirmacion(req.pedido));
 }
@@ -121,4 +126,10 @@ function mostrarConfirmacion(req, res) {
   });
 }
 
-module.exports = { mostrarPago, pagarTarjeta, pagarBilletera, pagarWhatsapp, mostrarConfirmacion };
+module.exports = {
+  mostrarPago,
+  pagarTarjeta,
+  pagarYape,
+  pagarWhatsapp,
+  mostrarConfirmacion,
+};

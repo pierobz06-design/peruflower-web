@@ -76,7 +76,7 @@
             <% if (pedido.codigo_operacion) { %><div><dt>N.° de operación</dt><dd><%= pedido.codigo_operacion %></dd></div><% } %>
             <% if (pedido.tarjeta_ultimos4) { %><div><dt>Tarjeta</dt><dd>•••• <%= pedido.tarjeta_ultimos4 %></dd></div><% } %>
           </dl>
-          <% if (pedido.metodo_pago === 'yape' || pedido.metodo_pago === 'plin') { %>
+          <% if ((pedido.metodo_pago === 'yape' || pedido.metodo_pago === 'plin') && pedido.estado === 'Pendiente') { %>
           <p class="campo__ayuda">Verifica el número de operación en la app antes de marcarlo como Pagado.</p>
           <% } %>
         </section>
